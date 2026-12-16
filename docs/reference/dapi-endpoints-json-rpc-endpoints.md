@@ -151,8 +151,9 @@ puts response.read_body
 
 ### getBlockHash
 
-**Returns**:  the block hash for the given height  
-**Parameters**:
+**Returns**:  the block hash for the given height
+
+#### Parameters
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -276,7 +277,7 @@ DAPI decodes Dash Core v24 transactions, so version 3 provider transactions (Pro
 
 **Returns**: the transaction ID (TXID) of the submitted transaction
 
-**Parameters**:
+#### Parameters
 
 This method takes **positional** parameters. `params` must be either an array of the values below or a bare hex string carrying the raw transaction. An object such as `{"transaction": "..."}` is rejected with `-32602`.
 
