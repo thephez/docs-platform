@@ -146,6 +146,8 @@ Limits are allowed only on authentication keys ([purpose](#public-key-purpose) `
 
 A transition signed with a limited key is rejected once the block time reaches `expiresAt`, once the key's budget is spent, or when its spend does not fit in the key's remaining budget (metered processing fees may exceed it). Adding a key whose `expiresAt` the block time has already reached is rejected. Keys with limits, and keys bound to a contract group, are also rejected in [identity create from shielded pool](shielded-pool.md#identity-create-from-shielded-pool). A key's limits can only be loosened, using the [identity key limits update](#identity-key-limits-update) transition. Starting in protocol version 15, a key with limits cannot sign a [data contract create or update](data-contract.md) transition.
 
+What must fit in the remaining budget is everything the transition takes from the identity except the metered processing fee: credits it moves out of the identity (such as a document purchase or a prefunded voting balance), the storage fee, fees priced up front (such as a contract registration), and any `userFeeIncrease` ([rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/platform_events/state_transition_processing/validate_fees_of_event/v1/mod.rs#L25-L47)).
+
 ### Identity `balance`
 
 Each identity has a balance of credits established by an [asset lock transaction](inv:user:std#ref-txs-assetlocktx) on the Core chain. This credit balance is used to pay the fees associated with state transitions.
@@ -224,6 +226,8 @@ Identities are created on Platform by submitting the identity information in an 
 | `identityId` | array of bytes | An [identity ID](#identity-id) for the identity being created (32 bytes). Computed from the asset lock proof outpoint. Included in the serialized state transition but excluded from the signable bytes and from JSON. |
 
 Starting in protocol version 15, an identity create whose `identityId` does not match the one derived from the asset lock proof outpoint is rejected during basic structure validation, before the asset lock proof is verified. As before, no fee is charged for the rejected transition ([v15 notes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/v15.rs#L580-L590)).
+
+Starting in protocol version 14, an identity create whose added keys fail their proof of possession is also rejected without a fee, so its asset lock can be used again. A key structure failure, such as an invalid key, still charges a penalty to the asset lock ([rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/identity_create/advanced_structure/v2/mod.rs#L29-L34)).
 
 See the [identity create implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/state_transition/state_transitions/identity/identity_create_transition/v0/mod.rs#L43-L54) for more details.
 

@@ -34,7 +34,7 @@ First, the user creates an asset lock transaction on the Core chain with one or 
 
 The user then submits an [identity create state transition](https://github.com/dashpay/dips/blob/master/dip-0011.md#identity-create-transition) referencing the asset lock proof and the public keys to register for the new identity. The locked value, minus fees, is converted to credits and becomes the new identity's initial balance.
 
-An identity create transition whose identity ID does not match the one derived from its asset lock, or whose key proofs of possession do not verify, is rejected without consuming the asset lock, which can then be used again. Other failures, such as an invalid key structure, can still charge a penalty to the asset lock.
+Some invalid identity create transitions are rejected without consuming the asset lock, so it can be used again, while others charge a penalty to it. See [Identity create](../protocol-ref/identity.md#identity-create) for which failures cost what.
 
 Application-layer flows where a third party funds an identity on behalf of another user are possible by having that third party create the asset lock transaction and share the resulting proof, but this is a client-side convention rather than a protocol-level invitation mechanism.
 
@@ -50,9 +50,9 @@ Since anyone can top up either their own account or any other account, applicati
 
 Each identity key has a purpose, a security level, and a cryptographic key type. Its purpose defines how the key may be used (for example authentication, encryption, decryption, transferring credits, or voting), while its security level indicates how strongly clients should protect it and which signing requirements it can satisfy. A master key controls changes to the identity's keys, while a transfer key controls its credits. More keys can be added later through an identity update.
 
-Non-master authentication keys can be bound to a contract, a document type, or a [contract group](../explanations/platform-protocol-data-contract.md#contract-groups), restricting them to batch transitions within those bounds. They can also carry a credit budget and an expiry time. Transitions are rejected once the budget is exhausted or the block time reaches the expiry. Credits moved out of the identity, storage fees, fixed fees, and voluntary fee increases must fit in the remaining budget; metered processing fees may exceed it.
+Non-master authentication keys can be bound to a contract, a document type, or a [contract group](../explanations/platform-protocol-data-contract.md#contract-groups), restricting them to batch transitions within those bounds. They can also carry a credit budget and an expiry time. A limited key stops signing once its budget is spent or it expires. See [Public key limits](../protocol-ref/identity.md#public-key-limits) for what counts against a budget.
 
-A key's limits can be loosened later but never tightened. An identity key limits update transition can raise a key's budget or move its expiry later. It must be signed by a master key or by a critical authentication key that has no limits or contract bounds of its own. To give an application less, disable its key and add a new one.
+A key's limits can be loosened later but never tightened. An identity key limits update transition can raise a key's budget or move its expiry later. The [identity key limits update reference](../protocol-ref/identity.md#identity-key-limits-update) lists which keys can sign it. To give an application less, disable its key and add a new one.
 
 Data contracts can require a property to refer to an existing identity or to a specific identity key. See [property references](../reference/data-contracts.md#platform-specific-property-keywords) and the [identity protocol reference](../protocol-ref/identity.md#identity-publickeys) for details.
 
