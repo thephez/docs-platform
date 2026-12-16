@@ -8,7 +8,7 @@ The purpose of this tutorial is to walk through the steps necessary to register 
 
 ## Overview
 
-Tokens on Dash Platform are defined inside a [data contract](../../explanations/platform-protocol-data-contract.md). A single contract can carry one or more tokens alongside its document types, and each token is identified by its position within the contract. Registering the contract creates the token, sets its supply limits, and establishes the rules that control who may mint, burn, transfer, or otherwise manage it.
+Tokens on Platform are defined inside a [data contract](../../explanations/platform-protocol-data-contract.md). A single contract can carry one or more tokens alongside its document types, and each token is identified by its position within the contract. Registering the contract creates the token, sets its supply limits, and establishes the rules that control who may mint, burn, transfer, or otherwise manage it.
 
 This tutorial registers an issuer-managed token: the contract owner controls minting and burning, and newly minted tokens always go to the owner identity. The token is not configured with advanced options. That keeps this tutorial focused on the normal token lifecycle used by the remaining token tutorials. Additional details are available in the [tokens explanation](../../explanations/tokens.md) and the [token protocol reference](../../protocol-ref/token.md).
 
@@ -17,7 +17,7 @@ This tutorial registers an issuer-managed token: the contract owner controls min
 - [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
 - A Platform address with a balance: [Tutorial: Create and Fund a Wallet](../../tutorials/create-and-fund-a-wallet.md)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md)
-- A Dash Platform identity: [Tutorial: Register an identity](../../tutorials/identities-and-names/register-an-identity.md)
+- A Platform identity: [Tutorial: Register an identity](../../tutorials/identities-and-names/register-an-identity.md)
 
 ## Code
 

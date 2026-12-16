@@ -12,7 +12,7 @@ The following sections provide details that developers need to construct valid c
 
 ### Fees
 
-Dash Platform charges fees for registering data contracts based on complexity. These fees compensate evonodes for their role in storing and processing contract-related data.
+Platform charges fees for registering data contracts based on complexity. These fees compensate evonodes for their role in storing and processing contract-related data.
 
 The table below outlines the current fee structure for various data contract components. Fees are denominated in DASH and are charged at registration time based on the structure of the contract. The amounts are [defined in rs-platform-version](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v2.rs#L4-L16).
 
@@ -56,7 +56,7 @@ From protocol version 15, Platform stores each contract it creates or updates in
 
 #### Additional properties
 
-Although JSON Schema allows additional, undefined properties [by default](https://json-schema.org/understanding-json-schema/reference/object.html?#properties), they are not allowed in Dash Platform data contracts. Data contract validation will fail if they are not explicitly forbidden using the `additionalProperties` keyword anywhere `properties` are defined (including within document properties of type `object`).
+Although JSON Schema allows additional, undefined properties [by default](https://json-schema.org/understanding-json-schema/reference/object.html?#properties), they are not allowed in Platform data contracts. Data contract validation will fail if they are not explicitly forbidden using the `additionalProperties` keyword anywhere `properties` are defined (including within document properties of type `object`).
 
 Include the following at the same level as the `properties` keyword to ensure proper validation:
 
@@ -3122,7 +3122,7 @@ The data contract config defines configuration options for data contracts, contr
 
 #### Key management
 
-Dash Platform provides an advanced level of security and control by enabling the isolation of encryption and decryption keys on a contract-specific or document-specific basis. This granular approach to key management enables developers to configure their applications for whatever level of security they require.
+Platform provides an advanced level of security and control by enabling the isolation of encryption and decryption keys on a contract-specific or document-specific basis. This granular approach to key management enables developers to configure their applications for whatever level of security they require.
 
 | Security option | Description |
 | --- | --- |

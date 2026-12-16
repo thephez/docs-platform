@@ -43,7 +43,7 @@ Maximum sizes and limits for various Platform components.
 
 ## Credit system
 
-Credits are the unit of account for fees on Dash Platform. They are created from Dash locked on the Core blockchain.
+Credits are the unit of account for fees on Platform. They are created from Dash locked on the Core blockchain.
 
 | Constant | Value | Description | Source |
 | --- | --- | --- | --- |

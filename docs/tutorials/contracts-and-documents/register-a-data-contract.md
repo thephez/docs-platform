@@ -8,14 +8,14 @@ The purpose of this tutorial is to walk through the steps necessary to register 
 
 ## Overview
 
-Data contracts define the schema (structure) of the data an application stores on Dash Platform. Contracts are registered on Platform and referenced by applications when creating or querying documents. Additional details are available in the [data contract explanation](../../explanations/platform-protocol-data-contract.md).
+Data contracts define the schema (structure) of the data an application stores on Platform. Contracts are registered on Platform and referenced by applications when creating or querying documents. Additional details are available in the [data contract explanation](../../explanations/platform-protocol-data-contract.md).
 
 ## Prerequisites
 
 - [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
 - A Platform address with a balance: [Tutorial: Create and Fund a Wallet](../../tutorials/create-and-fund-a-wallet.md)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md)
-- A Dash Platform identity: [Tutorial: Register an identity](../../tutorials/identities-and-names/register-an-identity.md)
+- A Platform identity: [Tutorial: Register an identity](../../tutorials/identities-and-names/register-an-identity.md)
 
 ## Code
 
@@ -33,7 +33,7 @@ The fourth tab shows a data contract using a byte array. This allows a contract 
 
 The fifth tab shows a data contract configured to store contract history. This allows all contract revisions to be retrieved in the future as needed.
 
-The sixth tab shows a data contract configured for creating NFTs. It allows documents to be deleted, transferred, or traded. It also limits document creation to the contract owner. See the [NFT explanation section](../../explanations/nft.md) for more details about NFTs on Dash Platform.
+The sixth tab shows a data contract configured for creating NFTs. It allows documents to be deleted, transferred, or traded. It also limits document creation to the contract owner. See the [NFT explanation section](../../explanations/nft.md) for more details about NFTs on Platform.
 
 :::{attention}
 Since Platform v0.25.16, each document property must assign `position` value to support [backwards compatibility](https://github.com/dashpay/platform/pull/1594) for contract updates.

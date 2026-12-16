@@ -4,14 +4,14 @@
 
 # Update an identity
 
-It is possible to update identities to add new keys or disable existing ones. Platform retains disabled keys so that any existing data they signed can still be verified while preventing them from signing new data.
+It is possible to update identities to add new keys or disable existing ones. Dash Platform retains disabled keys so that any existing data they signed can still be verified while preventing them from signing new data.
 
 ## Prerequisites
 
 - [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
 - A Platform address with a balance: [Tutorial: Create and Fund a Wallet](../../tutorials/create-and-fund-a-wallet.md)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md)
-- A Dash Platform identity: [Tutorial: Register an identity](../../tutorials/identities-and-names/register-an-identity.md)
+- A Platform identity: [Tutorial: Register an identity](../../tutorials/identities-and-names/register-an-identity.md)
 
 ## Code
 

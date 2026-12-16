@@ -4,7 +4,7 @@
 
 # Withdraw an identity's balance
 
-The purpose of this tutorial is to walk through the steps necessary to withdraw part of an identity's balance from Platform to a Dash address.
+The purpose of this tutorial is to walk through the steps necessary to withdraw part of an identity's balance from Dash Platform to a Dash address.
 
 ## Overview
 
@@ -14,7 +14,7 @@ Over time, users may want to convert some of their identity's [Platform credits]
 
 - [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md)
-- A Dash Platform identity with a credit balance: [Tutorial: Register an identity](../../tutorials/identities-and-names/register-an-identity.md)
+- A Platform identity with a credit balance: [Tutorial: Register an identity](../../tutorials/identities-and-names/register-an-identity.md)
 - A Core chain address to receive the withdrawn credits as Dash
 
 ## Code

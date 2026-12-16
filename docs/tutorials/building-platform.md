@@ -9,7 +9,7 @@ The following instructions explain how to create and run a development build of 
 ## Install prerequisites
 
 :::{note}
-Building and running Dash Platform in a local development mode requires significant storage. A minimum of 30 GB is recommended.
+Building and running Platform in a local development mode requires significant storage. A minimum of 30 GB is recommended.
 :::
 
 ### Linux packages

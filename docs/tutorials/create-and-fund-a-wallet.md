@@ -62,7 +62,7 @@ Please save your mnemonic for the next step and for re-use in subsequent tutoria
 
 ## What's happening
 
-We use the SDK's `wallet` utilities to generate a BIP39 mnemonic phrase, then derive a Platform address from it using the BIP44 derivation path. Platform addresses are bech32m-encoded addresses (prefixed with `tdash1` on testnet) that hold credits directly on Dash Platform.
+We use the SDK's `wallet` utilities to generate a BIP39 mnemonic phrase, then derive a Platform address from it using the BIP44 derivation path. Platform addresses are bech32m-encoded addresses (prefixed with `tdash1` on testnet) that hold credits directly on Platform.
 
 ## Next step
 

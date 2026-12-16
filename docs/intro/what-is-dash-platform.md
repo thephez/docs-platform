@@ -9,7 +9,7 @@ Dash Platform is a [Web3](https://en.wikipedia.org/wiki/Web3) technology stack f
 Its core components, [Drive](../explanations/drive.md) and [DAPI](../explanations/dapi.md), provide structured data storage, identity primitives, rich queries, and verifiable data access on top of the Dash network.
 
 :::{seealso}
-Dash Platform is developed in the open. For the current implementation details, package layout, and build instructions, see the [Dash Platform monorepo](https://github.com/dashpay/platform). For a broader architectural walkthrough of the Rust codebase, see the [Dash Platform Book](https://dashpay.github.io/platform/).
+Platform is developed in the open. For the current implementation details, package layout, and build instructions, see the [Dash Platform monorepo](https://github.com/dashpay/platform). For a broader architectural walkthrough of the Rust codebase, see the [Dash Platform Book](https://dashpay.github.io/platform/).
 :::
 
 ```{eval-rst}
@@ -32,7 +32,7 @@ Because application data is stored across the Dash masternode network, it can be
 
 ### Client libraries
 
-Write code and integrate with Dash Platform using the languages that matter to your business. Don't worry about understanding blockchain infrastructure: a growing number of client libraries abstract away the complexity typically associated with working on blockchain-based networks.
+Write code and integrate with Platform using the languages that matter to your business. Don't worry about understanding blockchain infrastructure: a growing number of client libraries abstract away the complexity typically associated with working on blockchain-based networks.
 
 ### Instant data confirmation
 
@@ -50,7 +50,7 @@ Unlike many blockchain-based networks, Platform is designed for fast finality an
 
 ### DAPI - a decentralized API
 
-DAPI is a *decentralized* HTTP API exposing [gRPC](https://grpc.io/) and [JSON-RPC](https://www.jsonrpc.org/) endpoints. Developers send and retrieve Dash Platform application data over the gRPC endpoints, while the JSON-RPC endpoints expose some Dash Core blockchain information.
+DAPI is a *decentralized* HTTP API exposing [gRPC](https://grpc.io/) and [JSON-RPC](https://www.jsonrpc.org/) endpoints. Developers send and retrieve Platform application data over the gRPC endpoints, while the JSON-RPC endpoints expose some Dash Core blockchain information.
 
 DAPI provides access to Dash network services without the cost and maintenance overhead of running a node. Clients can verify supported Platform responses using cryptographic proofs. Unlike traditional APIs which have a single point of failure, DAPI allows clients to connect to different instances depending on resource availability in the Dash network.
 
@@ -62,7 +62,7 @@ The source for these components is available on GitHub:
 
 ### Drive - decentralized storage
 
-Drive is Dash Platform's storage component, allowing for consensus-based verification and validation of user-created data. In order for this to occur, developers create a [data contract](../explanations/platform-protocol-data-contract.md). This data contract describes the data structures that comprise an application, similar to creating a schema for a document-oriented database like MongoDB.
+Drive is Platform's storage component, allowing for consensus-based verification and validation of user-created data. In order for this to occur, developers create a [data contract](../explanations/platform-protocol-data-contract.md). This data contract describes the data structures that comprise an application, similar to creating a schema for a document-oriented database like MongoDB.
 
 Users submit application data in state transitions through DAPI. The network validates the data against its data contract before storing accepted changes in Drive. Drive uses Dash's purpose-built database, [GroveDB](https://github.com/dashpay/grovedb/), to provide efficient proofs with query responses, so you don't have to trust the API provider to be certain your data is authentic.
 

@@ -26,7 +26,7 @@ Run the following command to start the setup wizard, then accept the default val
 dashmate setup local
 ```
 
-The wizard creates a config for each masternode plus a `local_seed` node that mines blocks, then registers the masternodes on the local Core network and configures Tenderdash and SSL certificates for them. System data contracts such as DPNS and DashPay are created automatically when the local Platform chain starts, so there are no keys or identities to record from setup.
+The wizard creates a config for each masternode plus a `local_seed` node that mines blocks, then registers the masternodes on the local Core network and configures Tenderdash and SSL certificates for them. System data contracts such as Dash Platform Name Service (DPNS) and DashPay are created automatically when the local Platform chain starts, so there are no keys or identities to record from setup.
 
 ### Operation
 
@@ -95,7 +95,7 @@ Example output of `dashmate wallet mint 10 --address=yYqfdpePzn2kWtMxr9nz22HBFM7
 
 ### Using the network
 
-Once the address is funded, you can begin creating identities, data contracts, etc. and experimenting with Dash Platform. The [other tutorials](../../tutorials/introduction.md) in this section will help you get started.
+Once the address is funded, you can begin creating identities, data contracts, etc. and experimenting with Platform. The [other tutorials](../../tutorials/introduction.md) in this section will help you get started.
 
 To make the Evo SDK connect to your local network, use the `localTrusted()` factory method:
 
@@ -111,7 +111,7 @@ See [Connect to a local devnet](../connecting-to-testnet.md#connect-to-a-local-d
 ## Testnet masternode setup
 
 :::{attention}
-Running a masternode requires familiarity with Dash Platform services. Improper configuration may impact testing so please exercise caution if running a masternode.
+Running a masternode requires familiarity with Platform services. Improper configuration may impact testing so please exercise caution if running a masternode.
 :::
 
 When upgrading an existing node, check the [Platform release notes](https://github.com/dashpay/platform/releases) for per-release upgrade steps and breaking changes.

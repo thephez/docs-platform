@@ -42,14 +42,14 @@ version is installed, update it by running `rustup update`.
 
 ### Install Dash Core
 
-The Rust SDK is the best fit when you want proof-aware Platform access and tighter integration with
+The Rust SDK is the best fit when you want proof-aware Dash Platform access and tighter integration with
 the current Rust codebase. It requests and verifies proofs by default, which requires a source of
 quorum public keys. The example below gets them from a local Dash Core node, so follow the
 instructions below to install Dash Core and run it on testnet. To verify proofs without running
 Dash Core, see [Using Dash Platform without Dash Core](#using-dash-platform-without-dash-core).
 
 :::{note}
-It is possible, although not recommended, to retrieve data from Dash Platform without proof verification.
+It is possible, although not recommended, to retrieve data from Platform without proof verification.
 :::
 
 - [Dash Core installation instructions](inv:user:std#dashcore-installation)
@@ -190,7 +190,7 @@ latest source changes.
 
 ## DAPI client example
 
-This example demonstrates how to retrieve an identity from Dash Platform using the Rust DAPI client.
+This example demonstrates how to retrieve an identity from Platform using the Rust DAPI client.
 It does not request or check proofs for the retrieved data, but it does not require a connection to
 a Dash Core full node.
 

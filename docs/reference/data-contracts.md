@@ -55,7 +55,7 @@ Data contracts may also define the following top-level fields:
 
 ## Key management
 
-Dash Platform provides an advanced level of security and control by enabling the isolation of encryption and decryption keys on a contract-specific or document-specific basis. This granular approach to key management enables developers to configure their applications for whatever level of security they require.
+Platform provides an advanced level of security and control by enabling the isolation of encryption and decryption keys on a contract-specific or document-specific basis. This granular approach to key management enables developers to configure their applications for whatever level of security they require.
 
 | Security option | Description |
 | --- | --- |
@@ -165,7 +165,7 @@ Document types can opt into aggregate queries with the flags `documentsCountable
 
 #### Example
 
-The following example (from the [DPNS contract's `domain` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L2-L9)) demonstrates the use of several configuration options:
+The following example (from the [Dash Platform Name Service (DPNS) contract's `domain` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L2-L9)) demonstrates the use of several configuration options:
 
 ```json
 {
@@ -214,7 +214,7 @@ Fields may also apply a variety of optional JSON Schema constraints related to t
 Requires protocol version 14.
 :::
 
-Beyond the standard JSON Schema constraints, Dash Platform defines its own property keywords.
+Beyond the standard JSON Schema constraints, Platform defines its own property keywords.
 
 **`refersTo`** declares that a property - typically an identifier - points at another Platform object, so consensus can enforce that the target exists and stays consistent. Its `type` names what is referenced - `identity`, `contract`, `token`, `identityPublicKey`, or a document (`permanentDocument`, `moderatedDocument`, or `deletableDocument`, depending on how the referenced document type's documents can be [removed](../protocol-ref/data-contract-document.md#document-removal)). Further members such as `findBy`, `where`, `inList`, `consume`, and `keyRequirements` refine the target, and `anyOf` / `allOf` combine declarations. See [Property References](../protocol-ref/data-contract-document.md#property-references) for the full grammar. The earlier `lookup` and `propertyAgreement` keywords and the `listElement` type are rejected. From protocol version 15, a `permanentDocument` or `moderatedDocument` reference may also read its target contract and document type from the document being written (`"$self.<property>"`), with `documentTypeRequirements` stating what the named type must declare. See [Targets named by the document](../protocol-ref/data-contract-document.md#targets-named-by-the-document).
 
@@ -617,7 +617,7 @@ An individual document field value is limited to [5 KiB](https://github.com/dash
 
 ### Additional properties
 
-Although JSON Schema allows additional, undefined properties [by default](https://json-schema.org/understanding-json-schema/reference/object.html?#properties), they are not allowed in Dash Platform data contracts. Data contract validation fails if they are not explicitly forbidden using the `additionalProperties` keyword anywhere `properties` are defined (including within document properties of type `object`).
+Although JSON Schema allows additional, undefined properties [by default](https://json-schema.org/understanding-json-schema/reference/object.html?#properties), they are not allowed in Platform data contracts. Data contract validation fails if they are not explicitly forbidden using the `additionalProperties` keyword anywhere `properties` are defined (including within document properties of type `object`).
 
 Include the following at the same level as the `properties` keyword to ensure proper validation:
 

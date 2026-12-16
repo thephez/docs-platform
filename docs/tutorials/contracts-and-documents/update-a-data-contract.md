@@ -15,10 +15,10 @@ In this tutorial, you update an existing data contract.
 ## Prerequisites
 
 * [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
-* A Platform address with a balance: [Tutorial: Create and Fund a Wallet](../../tutorials/create-and-fund-a-wallet.md)
+* A Dash Platform address with a balance: [Tutorial: Create and Fund a Wallet](../../tutorials/create-and-fund-a-wallet.md)
 * A configured client: [Setup SDK Client](../setup-sdk-client.md)
-* A Dash Platform identity: [Tutorial: Register an identity](../../tutorials/identities-and-names/register-an-identity.md)
-* A Dash Platform Contract ID: [Tutorial: Register a data contract](../../tutorials/contracts-and-documents/register-a-data-contract.md)
+* A Platform identity: [Tutorial: Register an identity](../../tutorials/identities-and-names/register-an-identity.md)
+* A Platform Contract ID: [Tutorial: Register a data contract](../../tutorials/contracts-and-documents/register-a-data-contract.md)
 
 ## Code
 

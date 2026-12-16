@@ -94,14 +94,14 @@ As your application evolves, changes to your data contract might be required. Co
 
 ## State transitions
 
-At any given point in time, your application has a specific state regarding the type and content of its data. Whenever you create, update, or delete data, your application undergoes a state transition. Data is stored on Dash Platform when an application submits a state transition to the Dash network. This state transition is a JSON-formatted object that corresponds to the structure defined in the application's data contract.
+At any given point in time, your application has a specific state regarding the type and content of its data. Whenever you create, update, or delete data, your application undergoes a state transition. Data is stored on Platform when an application submits a state transition to the Dash network. This state transition is a JSON-formatted object that corresponds to the structure defined in the application's data contract.
 
-Based on the validation rules described in the data contract, Dash Platform will validate and either accept or reject a state transition based on the previously defined criteria.
+Based on the validation rules described in the data contract, Platform will validate and either accept or reject a state transition based on the previously defined criteria.
 
 ## Identities and names
 
-A major feature of Dash Platform is the ability to associate users with human-readable usernames, which has been notoriously difficult to implement in decentralized systems. In order to work with usernames in a Dash Platform application, it is important to understand the difference between identities and usernames.
+A major feature of Platform is the ability to associate users with human-readable usernames, which has been notoriously difficult to implement in decentralized systems. In order to work with usernames in a Platform application, it is important to understand the difference between identities and usernames.
 
 Identities are unique identifiers that are stored on the Dash blockchain. It is important to understand that identities represent the core identifier for an individual, business, or application. In that regard, identities in the Dash network are analogous to DNA. Two individuals might share the same name, but their core identities will still be different.
 
-Usernames are human-readable names that are stored in Dash Platform Name Service, a Dash Platform application. The application takes an identity stored on the Dash blockchain and resolves that identifier to a username, similar to how DNS works for a website URL and its corresponding IP address. Usernames are an attribute of an identity, which is why they are architecturally separate from identity and stored in a Dash Platform application. This separation allows for a decentralized identity ecosystem to develop around the Dash network.
+Usernames are human-readable names that are stored in Dash Platform Name Service, a Platform application. The application takes an identity stored on the Dash blockchain and resolves that identifier to a username, similar to how DNS works for a website URL and its corresponding IP address. Usernames are an attribute of an identity, which is why they are architecturally separate from identity and stored in a Platform application. This separation allows for a decentralized identity ecosystem to develop around the Dash network.

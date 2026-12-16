@@ -4,7 +4,7 @@
 
 # Send funds
 
-The purpose of this tutorial is to walk through the steps necessary to transfer credits from one Platform address to another. Platform addresses are bech32m-encoded addresses used for Dash Platform operations.
+The purpose of this tutorial is to walk through the steps necessary to transfer credits from one Dash Platform address to another. Platform addresses are bech32m-encoded addresses used for Platform operations.
 
 ## Prerequisites
 

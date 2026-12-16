@@ -4,14 +4,14 @@
 
 # Transfer documents
 
-In this tutorial, you transfer ownership of a document directly to another identity. The example uses the DPNS `domain` document behind a `.dash` name, but the same API works with any document type whose data contract enables transfers with `transferable: 1`.
+In this tutorial, you transfer ownership of a document directly to another identity. The example uses the Dash Platform Name Service (DPNS) `domain` document behind a `.dash` name, but the same API works with any document type whose data contract enables transfers with `transferable: 1`.
 
 ## Prerequisites
 
 - [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
 - A Platform address with a balance: [Tutorial: Create and Fund a Wallet](../../tutorials/create-and-fund-a-wallet.md)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md)
-- A Dash Platform identity: [Tutorial: Register an identity](../../tutorials/identities-and-names/register-an-identity.md)
+- A Platform identity: [Tutorial: Register an identity](../../tutorials/identities-and-names/register-an-identity.md)
 - A DPNS name owned by that identity: [Tutorial: Register a Name](../../tutorials/identities-and-names/register-a-name-for-an-identity.md)
 - The recipient's identity ID, set as `DOCUMENT_RECIPIENT_ID`
 

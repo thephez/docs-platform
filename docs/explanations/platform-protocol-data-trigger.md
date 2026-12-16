@@ -8,7 +8,7 @@ This page is intended to provide a brief description of how data triggers work i
 
 ## Overview
 
-Although [data contracts](../explanations/platform-protocol-data-contract.md) provide much needed constraints on the structure of the data being stored on Dash Platform, there are limits to what they can do. Certain system data contracts may require server-side validation logic to operate effectively. For example, [DPNS](../explanations/dpns.md) must enforce some rules to ensure names remain DNS compatible. Dash Platform supports this application-specific custom logic using Data Triggers, which are executed by the node's execution layer ([Drive](../explanations/drive.md)) as part of state transition validation.
+Although [data contracts](../explanations/platform-protocol-data-contract.md) provide much needed constraints on the structure of the data being stored on Platform, there are limits to what they can do. Certain system data contracts may require server-side validation logic to operate effectively. For example, [Dash Platform Name Service (DPNS)](../explanations/dpns.md) must enforce some rules to ensure names remain DNS compatible. Platform supports this application-specific custom logic using Data Triggers, which are executed by the node's execution layer ([Drive](../explanations/drive.md)) as part of state transition validation.
 
 :::{attention}
 Given a number of technical considerations (security, masternode processing capacity, etc.), data triggers are not considered a Platform feature at this time. They are currently hard-coded in the Drive execution layer, versioned with the protocol, and only used in system data contracts.

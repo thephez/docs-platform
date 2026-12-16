@@ -54,7 +54,7 @@ Timestamp and block height fields are present only when included in the document
 
 ### Data contract fields
 
-Each application defines its own fields via document definitions in its data contract. Details of the [DPNS data contract documents](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json) are described below as an example. This contract defines the `preorder`, `domain`, and `tombstone` document types and provides the functionality described in the [Name Service explanation](../explanations/dpns.md).
+Each application defines its own fields via document definitions in its data contract. Details of the [Dash Platform Name Service (DPNS) data contract documents](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json) are described below as an example. This contract defines the `preorder`, `domain`, and `tombstone` document types and provides the functionality described in the [Name Service explanation](../explanations/dpns.md).
 
 | Document Type | Field Name | Data Type |
 | - | - | - |
@@ -130,7 +130,7 @@ The sections below describe the fields each action adds on top of this shared ba
 
 ### Document create
 
-The document create transition is used to create a new document on Dash Platform. The document create transition extends the [transition base](#document-transition-base) to include the following additional fields:
+The document create transition is used to create a new document on Platform. The document create transition extends the [transition base](#document-transition-base) to include the following additional fields:
 
 | Field | Type | Description |
 | - | - | - |
@@ -143,7 +143,7 @@ Creating a document on a contested unique index requires setting aside a prefund
 
 ### Document replace
 
-The document replace transition is used to update the data in an existing Dash Platform document. The document replace transition extends the [transition base](#document-transition-base) to include the following additional fields:
+The document replace transition is used to update the data in an existing Platform document. The document replace transition extends the [transition base](#document-transition-base) to include the following additional fields:
 
 | Field | Type | Description |
 | - | - | - |
@@ -153,7 +153,7 @@ If the data contract sets the updated at timestamp as required for the document 
 
 ### Document delete
 
-The document delete transition is used to delete an existing Dash Platform document. It only requires the fields found in the [transition base](#document-transition-base).
+The document delete transition is used to delete an existing Platform document. It only requires the fields found in the [transition base](#document-transition-base).
 
 Documents of [index-only document types](#details) have no stored body to reference by ID. They are removed with an index-only delete transition (`indexOnlyDelete`) that carries the property values identifying the index entry to remove.
 

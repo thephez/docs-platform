@@ -6,7 +6,7 @@
 
 ## Overview
 
-As described briefly in the [Dash Platform Protocol explanation](../explanations/platform-protocol.md#data-contract), Dash Platform uses data contracts to define the schema (structure) of data it stores. Therefore, an application must first register a data contract before using Platform to store its data. Then, when the application attempts to store or change data, the request will only succeed if the new data matches the data contract's schema.
+As described briefly in the [Dash Platform Protocol explanation](../explanations/platform-protocol.md#data-contract), Platform uses data contracts to define the schema (structure) of data it stores. Therefore, an application must first register a data contract before using Platform to store its data. Then, when the application attempts to store or change data, the request will only succeed if the new data matches the data contract's schema.
 
 The first two data contracts are the [DashPay wallet](https://www.dash.org/dashpay/) and [Dash Platform Name Service (DPNS)](../explanations/dpns.md). The concept of the social, username-based DashPay wallet served as the catalyst for development of Platform, with DPNS providing the mechanism to support usernames.
 

@@ -244,7 +244,7 @@ puts response.read_body
 
 ### getStatus
 
-**Returns**: Platform status information. This is the JSON-RPC equivalent of the Platform [`getStatus`](../reference/dapi-endpoints-platform-endpoints.md#getstatus) gRPC endpoint, and returns the same response object.
+**Returns**: Dash Platform status information. This is the JSON-RPC equivalent of the Platform [`getStatus`](../reference/dapi-endpoints-platform-endpoints.md#getstatus) gRPC endpoint, and returns the same response object.
 
 **Parameters**: none
 

@@ -4,9 +4,9 @@
 
 # Introduction
 
-The tutorials in this section walk through the steps necessary to begin building on Dash Platform using the Evo SDK for JavaScript. As all communication happens via the masternode hosted decentralized API (DAPI), you can begin using Dash Platform immediately without running a local blockchain node.
+The tutorials in this section walk through the steps necessary to begin building on Dash Platform using the Evo SDK for JavaScript. As all communication happens via the masternode hosted decentralized API (DAPI), you can begin using Platform immediately without running a local blockchain node.
 
-Building on Dash Platform requires first registering an identity and then registering a data contract describing the schema of data to be stored. Once that is done, data can be stored and updated by submitting documents that comply with the data contract.
+Building on Platform requires first registering an identity and then registering a data contract describing the schema of data to be stored. Once that is done, data can be stored and updated by submitting documents that comply with the data contract.
 
 ## Prerequisites
 
@@ -22,7 +22,7 @@ The tutorials in this section are written in JavaScript and use [Node.js](https:
 You can clone a repository containing the code for all tutorials from <a href="https://github.com/dashpay/platform-readme-tutorials#readme" target="_blank">GitHub</a> or download it as a [zip file](https://github.com/dashpay/platform-readme-tutorials/archive/refs/heads/main.zip). Or, use the [Evo SDK playground](https://evo-sdk.dash.org/playground) to instantly experiment with tutorial queries -- no local setup required.
 :::
 
-While going through each tutorial is advantageous, the subset of tutorials listed below get you from a start to storing data on Dash Platform most quickly:
+While going through each tutorial is advantageous, the subset of tutorials listed below get you from a start to storing data on Platform most quickly:
 
 - [Obtaining test funds](../tutorials/create-and-fund-a-wallet.md)
 - [Setting up the SDK client](../tutorials/setup-sdk-client.md)

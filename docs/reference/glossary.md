@@ -50,7 +50,7 @@ A client that connects to DAPI to read and write Platform data or access Core ch
 
 ## DashPay
 
-Dash Platform based wallet supporting payments via usernames
+Platform based wallet supporting payments via usernames
 
 ## DashPay contact request
 
@@ -62,7 +62,7 @@ A Platform document containing an identity's set of private information related 
 
 ## DashPay profile
 
-A Platform document containing a set of public information for an identity that includes a display name, a public message (bio/status) and an avatar URL. The display name and avatar help complement the identity's username from DPNS to better visually identify an identity in a user interface. An identity can only have a single DashPay profile.
+A Platform document containing a set of public information for an identity that includes a display name, a public message (bio/status) and an avatar URL. The display name and avatar help complement the identity's username from the Dash Platform Name Service (DPNS) to better visually identify an identity in a user interface. An identity can only have a single DashPay profile.
 
 ## Dash Core  
 
@@ -70,15 +70,15 @@ Layer 1 core blockchain reference client
 
 ## Data contract
 
-The database schema a developer submits in order to start using Dash Platform as a back end for their application
+The database schema a developer submits in order to start using Platform as a back end for their application
 
 ## Dash Platform application
 
-A client application that leverages Dash Platform services
+A client application that leverages Platform services
 
 ## Dash Platform Name Service (DPNS)
 
-A service used to register names on the Dash Platform. Can be extended to work in a DNS-like mode. Implemented as an application on top of Platform that leverages Platform capabilities
+A service used to register names on Platform. Can be extended to work in a DNS-like mode. Implemented as an application on top of Platform that leverages Platform capabilities
 
 ## Dash Platform Protocol (DPP)
 
@@ -114,7 +114,7 @@ Layer 2 Platform storage
 
 ## Epoch
 
-An epoch is a fixed time period used to organize and manage blockchain operations. Dash Platform epochs are exactly 9.125 days (219 hours), resulting in 40 epochs (one [era](#era)) per year. Evonode reward payouts happen at the end of each epoch based on an evonode's validator set participation. The first epoch began at the genesis of Dash Platform.
+An epoch is a fixed time period used to organize and manage blockchain operations. Platform epochs are exactly 9.125 days (219 hours), resulting in 40 epochs (one [era](#era)) per year. Evonode reward payouts happen at the end of each epoch based on an evonode's validator set participation. The first epoch began at the genesis of Platform.
 
 :::{note}
 Epochs are not determined by a certain number of blocks, but by a certain unix timestamp.
@@ -122,11 +122,11 @@ Epochs are not determined by a certain number of blocks, but by a certain unix t
 
 ## Era
 
-An era consists of 40 [epochs](#epoch) and equals approximately one year. At the end of an era, Dash Platform may optionally do additional accounting or reconfiguration. Document storage is prepaid for 50 eras.
+An era consists of 40 [epochs](#epoch) and equals approximately one year. At the end of an era, Platform may optionally do additional accounting or reconfiguration. Document storage is prepaid for 50 eras.
 
 ## Evonode
 
-An evolution masternode: a [masternode](#masternode) that meets the additional collateral and hardware requirements to run Dash Platform services alongside Dash Core. Only evonodes participate in the [validator set](#validator-set) that produces Platform blocks, and evonode operators receive Platform block rewards for that participation.
+An evolution masternode: a [masternode](#masternode) that meets the additional collateral and hardware requirements to run Platform services alongside Dash Core. Only evonodes participate in the [validator set](#validator-set) that produces Platform blocks, and evonode operators receive Platform block rewards for that participation.
 
 ## Group (data contract)
 
@@ -240,7 +240,7 @@ A signed change to Platform state. Most state transitions are submitted by an id
 
 ## Tenderdash
 
-Dash fork of [Tendermint](https://tendermint.com/core) modified for use in Dash Platform. See [Platform Consensus](../explanations/platform-consensus.md) for more information.
+Dash fork of [Tendermint](https://tendermint.com/core) modified for use in Platform. See [Platform Consensus](../explanations/platform-consensus.md) for more information.
 
 ## Testnet
 

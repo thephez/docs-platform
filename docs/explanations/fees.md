@@ -8,7 +8,7 @@
 
 Since Dash Platform is a decentralized system with inherent costs to its functionality, an adequate fee system is necessary in order to incentive the hosts (masternodes) to maintain it.
 
-Fees on Dash Platform are divided into two main categories:
+Fees on Platform are divided into two main categories:
 
 * Storage fees
 * Processing fees
@@ -53,7 +53,7 @@ An in-depth look at the Fee Multiplier can be found at **link**
 
 ## Storage refund
 
-In an attempt to minimize Dash Platform's storage requirements, users are incentivized to remove data that they no longer want to be stored in the Dash Platform state for a refund. Data storage fees are distributed to masternodes over the data's lifetime which is 50 years for permanent storage. Therefore, at any time before the data's fees are entirely distributed, there will be fees remaining which can be refunded to the user if they decide to delete the data. The refund prices the removed bytes at the storage rate that applied in the epoch that stored them, not the current rate.
+In an attempt to minimize Platform's storage requirements, users are incentivized to remove data that they no longer want to be stored in the Platform state for a refund. Data storage fees are distributed to masternodes over the data's lifetime which is 50 years for permanent storage. Therefore, at any time before the data's fees are entirely distributed, there will be fees remaining which can be refunded to the user if they decide to delete the data. The refund prices the removed bytes at the storage rate that applied in the epoch that stored them, not the current rate.
 
 Distribution is front-loaded rather than spread evenly across those 50 years, so the refundable remainder falls fastest in the early years. Removals below a small minimum byte threshold are not refunded at all. See the [protocol constants reference](../protocol-ref/protocol-constants.md) for the storage era counts and the refund threshold.
 

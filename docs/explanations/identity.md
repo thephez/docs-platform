@@ -64,7 +64,7 @@ Identity updates only require the creation of a state transition that includes a
 
 ### Masternode identities
 
-Several features, including voting and reward distribution, are dependent on masternodes reliably having identities. Thus, Dash Platform automatically creates identities for all masternodes using information from Core chain masternode registration transactions.
+Several features, including voting and reward distribution, are dependent on masternodes reliably having identities. Thus, Platform automatically creates identities for all masternodes using information from Core chain masternode registration transactions.
 
 Unique identities are created for the owner, operator, and voting roles, with each one assigned the respective keys found in the masternode list. For example, owner and operator withdraw keys on Platform are set to their payout keys assigned on the Core blockchain. Since these identities are created automatically, their keys can only be modified using [Core masternode update transactions](inv:user:std#update-dip3-config).
 
@@ -72,7 +72,7 @@ Platform supports the masternode list formats introduced in Dash Core v24. A sha
 
 #### Voting
 
-All masternodes can use their identities to vote on Platform polls for contested resources. The best-known example is [DPNS](./dpns.md), where voting resolves cases in which multiple identities attempt to register the same name. Contested resources are a general data contract feature: any contract can mark a unique index as contested, so that competing attempts to claim the same value are settled by a masternode vote.
+All masternodes can use their identities to vote on Platform polls for contested resources. The best-known example is [Dash Platform Name Service (DPNS)](./dpns.md), where voting resolves cases in which multiple identities attempt to register the same name. Contested resources are a general data contract feature: any contract can mark a unique index as contested, so that competing attempts to claim the same value are settled by a masternode vote.
 
 Masternodes also vote on [decision proposals](./decision-proposals.md), questions that any identity can put to the network. A yes/no proposal passes or fails by a threshold and minimum turnout its proposer sets, while a multiple-choice proposal is decided by a contested resource vote among its choices. The results are signaling only.
 

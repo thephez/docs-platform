@@ -6,7 +6,7 @@
 
 ## Overview
 
-The Platform chain is the [Drive](../explanations/drive.md) component responsible for replicating the Platform state across all evonodes participating in the network. Evonodes (the high-performance masternode tier) operate this chain to provide layer 2 consensus and support Dash Platform-specific requirements without impacting layer 1 functionality. Although the Platform chain can read from the Dash layer 1 Core blockchain, the Core blockchain is not dependent on it or aware of it.
+The Dash Platform chain is the [Drive](../explanations/drive.md) component responsible for replicating the Platform state across all evonodes participating in the network. Evonodes (the high-performance masternode tier) operate this chain to provide layer 2 consensus and support Platform-specific requirements without impacting layer 1 functionality. Although the Platform chain can read from the Dash layer 1 Core blockchain, the Core blockchain is not dependent on it or aware of it.
 
 ## Details
 
@@ -16,7 +16,7 @@ Early designs of Drive were based on using on the layer 1 Core blockchain and [I
 
 ### Characteristics
 
-In order to support Dash Platform's performance requirements, the Platform chain has the following design characteristics:
+In order to support Platform's performance requirements, the Platform chain has the following design characteristics:
 
 - Secured by evonode quorums anchored to the Core chain rather than by mining (Proof of Work)
 - Hosted exclusively on evonodes (the high-performance masternode tier)

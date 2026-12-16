@@ -16,7 +16,7 @@ Testnet also includes a [block explorer](https://insight.testnet.networks.dash.o
 
 ### Features
 
-The Dash Platform features available on testnet include:
+The Platform features available on testnet include:
 
 - [Dash Platform Name Service](../explanations/dpns.md) (DPNS): a data contract and supporting logic for name registration
 - [Identities](../explanations/identity.md): creation of identities
@@ -31,4 +31,4 @@ The Dash Platform features available on testnet include:
 
 ## Getting involved
 
-This network is open for all who are interested in testing and interacting with Dash Platform. To learn how to connect, please jump to the [Connecting to a Network tutorial](../tutorials/connecting-to-testnet.md).
+This network is open for all who are interested in testing and interacting with Platform. To learn how to connect, please jump to the [Connecting to a Network tutorial](../tutorials/connecting-to-testnet.md).

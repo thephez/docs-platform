@@ -14,7 +14,7 @@ The shielded pool is implemented through state transition types that share a com
 
 | Type | Name | Description |
 | --- | --- | --- |
-| 15 | [Shield](#shield) | Move credits from Platform addresses into the shielded pool |
+| 15 | [Shield](#shield) | Move credits from Dash Platform addresses into the shielded pool |
 | 16 | [Shielded Transfer](#shielded-transfer) | Move credits within the pool (no transparent surface) |
 | 17 | [Unshield](#unshield) | Move credits from the pool to a Platform address |
 | 18 | [Shield from Asset Lock](#shield-from-asset-lock) | Move credits from an L1 asset lock directly into the pool |

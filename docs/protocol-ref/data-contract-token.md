@@ -40,7 +40,7 @@ Tokens may also define [distribution rules](#token-distribution-rules), [history
 | [Configuration](#token-configuration) | Behavioral settings for token operations, freezing, and emergency actions |
 | [Change Control Rules](#token-change-control-rules) | Authorization rules governing who can modify token parameters |
 | [Distribution Rules](#token-distribution-rules) | Rules for token distribution, minting destinations, and pricing |
-| [History Tracking](#token-history-tracking) | Configuration for recording token operations in Platform history |
+| [History Tracking](#token-history-tracking) | Configuration for recording token operations in Dash Platform history |
 
 ### Token creation fees
 

@@ -14,7 +14,7 @@ Proposals come in these forms:
 * **Multiple-choice proposals** ask masternodes to pick one answer from a set of choices that identities enter for it.
 
 :::{attention}
-Proposal results are signaling only. Nothing on Platform acts on a passed or failed proposal, and proposals do not allocate any funds. What a result means is up to the people who read it.
+Proposal results are signaling only. Nothing on Dash Platform acts on a passed or failed proposal, and proposals do not allocate any funds. What a result means is up to the people who read it.
 :::
 
 ## Details
@@ -35,7 +35,7 @@ A proposal cannot be deleted, and its rule never changes, so masternodes always 
 
 A multiple-choice proposal asks a question whose answers are separate choice documents entered for it. The proposer decides when creating the proposal whether it is open. Anyone can enter choices for an open proposal, while only the proposer can enter choices for one that is not open. An identity can enter more than one choice.
 
-The choices of one proposal compete in a contested resource vote, the same mechanism that resolves [contested DPNS names](../explanations/dpns.md#conflict-resolution). The difference is that each choice is its own contender, rather than each identity. Masternodes vote for a choice, abstain, or vote to lock, which here means none of the choices. When voting ends, the choice with the most votes is kept and the other choices are removed. If lock votes outnumber the leading choice, no choice is kept.
+The choices of one proposal compete in a contested resource vote, the same mechanism that resolves [contested Dash Platform Name Service (DPNS) names](../explanations/dpns.md#conflict-resolution). The difference is that each choice is its own contender, rather than each identity. Masternodes vote for a choice, abstain, or vote to lock, which here means none of the choices. When voting ends, the choice with the most votes is kept and the other choices are removed. If lock votes outnumber the leading choice, no choice is kept.
 
 The vote follows the same [timeline](../explanations/dpns.md#timeline) as a contested name. The first choice entered opens the vote, and further choices can be entered during the first part of the voting window. Each choice prefunds the vote the same way a contested name request does, starting at 0.1 DASH. Creating the multiple-choice proposal itself opens no vote. Instead, it pays a flat processing fee of 0.2 DASH on top of its normal fees.
 

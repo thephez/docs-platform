@@ -4,7 +4,7 @@
 
 # Platform proofs
 
-Platform proofs are an important part of Dash Platform's trust model. A proof is a self-contained cryptographic object that lets anyone verify a piece of Platform state is authentic and was agreed upon by the validator network -- without trusting whoever supplied the data.
+Dash Platform proofs are an important part of Platform's trust model. A proof is a self-contained cryptographic object that lets anyone verify a piece of Platform state is authentic and was agreed upon by the validator network -- without trusting whoever supplied the data.
 
 The most common way to obtain a proof is to request one over [DAPI](../explanations/dapi.md): set the optional `"prove": true` parameter on a [Platform gRPC endpoint](../reference/dapi-endpoints-platform-endpoints.md) and the response carries a `Proof` message instead of the plain result. A proof does not depend on how it was retrieved. It can be verified independently by any party that holds it.
 
@@ -40,7 +40,7 @@ Some endpoints depart from this standard structure: compacted address balance pr
 
 ## Verifying proofs
 
-Dash Platform SDKs parse and verify standard requested proofs automatically. Verification is performed by the `rs-drive-proof-verifier` crate, which checks the quorum's BLS threshold signature (the Tenderdash consensus half) and decodes the unified `grovedbProof` to recover the requested data and the state root hash. Direct clients must also handle the protocol-specific compacted proof envelope and bare `merkProof` paths described below. Applications performing verification directly can use `rs-drive-proof-verifier`; JavaScript and browser applications can use the available WebAssembly bindings.
+Platform SDKs parse and verify standard requested proofs automatically. Verification is performed by the `rs-drive-proof-verifier` crate, which checks the quorum's BLS threshold signature (the Tenderdash consensus half) and decodes the unified `grovedbProof` to recover the requested data and the state root hash. Direct clients must also handle the protocol-specific compacted proof envelope and bare `merkProof` paths described below. Applications performing verification directly can use `rs-drive-proof-verifier`; JavaScript and browser applications can use the available WebAssembly bindings.
 
 See the [Proofs](../explanations/proofs.md) explanation for the step-by-step verification flow.
 

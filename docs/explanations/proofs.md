@@ -14,15 +14,15 @@ This is particularly important in a decentralized system where any single node c
 - The state was agreed upon by the network's validator quorum.
 - No tampering occurred between the node and the client.
 
-Proofs enable light clients and mobile applications to interact securely with Dash Platform without running a full node or blindly trusting remote servers.
+Proofs enable light clients and mobile applications to interact securely with Platform without running a full node or blindly trusting remote servers.
 
 ## How proofs work
 
-Dash Platform uses a two-layer proof architecture that combines Merkle proofs from the storage layer with consensus signatures from the validator network.
+Platform uses a two-layer proof architecture that combines Merkle proofs from the storage layer with consensus signatures from the validator network.
 
 ### GroveDB Merkle proofs
 
-The first layer of verification uses [GroveDB](https://github.com/dashpay/grovedb), Dash Platform's authenticated data structure. GroveDB organizes all Platform data in a tree structure where each piece of data contributes to a cryptographic hash that rolls up to a single root hash.
+The first layer of verification uses [GroveDB](https://github.com/dashpay/grovedb), Platform's authenticated data structure. GroveDB organizes all Platform data in a tree structure where each piece of data contributes to a cryptographic hash that rolls up to a single root hash.
 
 When a client requests data with a proof, GroveDB returns:
 
@@ -33,7 +33,7 @@ This allows clients to independently calculate what the root hash should be and 
 
 ### Tenderdash consensus signatures
 
-The second layer connects the GroveDB root hash to the network's consensus. Dash Platform uses [Tenderdash](../explanations/platform-consensus.md), a Byzantine fault-tolerant consensus protocol, where validator quorums sign each block.
+The second layer connects the GroveDB root hash to the network's consensus. Platform uses [Tenderdash](../explanations/platform-consensus.md), a Byzantine fault-tolerant consensus protocol, where validator quorums sign each block.
 
 The proof includes:
 
@@ -61,7 +61,7 @@ The complete verification process follows these steps:
 
 ## What can be proven
 
-Dash Platform supports proofs for all core data types:
+Platform supports proofs for all core data types:
 
 ### Identities
 
@@ -133,7 +133,7 @@ Dash Platform supports proofs for all core data types:
 
 ## Aggregate proofs
 
-Beyond proving the existence and contents of individual documents, Dash Platform can produce verifiable answers to aggregate queries — questions about a *set* of documents, answered with one or more aggregate values instead of a list. This avoids streaming and verifying every matching document just to learn how many there are or what they sum to.
+Beyond proving the existence and contents of individual documents, Platform can produce verifiable answers to aggregate queries — questions about a *set* of documents, answered with one or more aggregate values instead of a list. This avoids streaming and verifying every matching document just to learn how many there are or what they sum to.
 
 These aggregate primitives are supported:
 
@@ -162,7 +162,7 @@ The Decentralized API (DAPI) provides the interface for requesting proofs. When 
 Without proofs, clients must trust that the DAPI node is returning accurate data. With proofs enabled, clients can verify responses independently, treating DAPI nodes as untrusted data carriers rather than trusted authorities.
 
 :::{note}
-The Dash Platform SDKs handle proof verification automatically when proofs are requested. Developers using the SDK don't need to implement verification logic manually.
+The Platform SDKs handle proof verification automatically when proofs are requested. Developers using the SDK don't need to implement verification logic manually.
 :::
 
 ### What verification confirms
@@ -178,7 +178,7 @@ Proof verification also detects proof-of-absence, confirming when requested data
 
 ## Asset lock proofs
 
-Asset lock proofs are a special category used when bringing Dash onto Platform. They prove that Dash has been locked on the Core blockchain (layer 1) to establish credits on Dash Platform (layer 2). The credits can fund an [identity](../explanations/identity.md), a [Platform address](../protocol-ref/address-system.md), or the [shielded pool](../explanations/shielded-pool.md).
+Asset lock proofs are a special category used when bringing Dash onto Platform. They prove that Dash has been locked on the Core blockchain (layer 1) to establish credits on Platform (layer 2). The credits can fund an [identity](../explanations/identity.md), a [Platform address](../protocol-ref/address-system.md), or the [shielded pool](../explanations/shielded-pool.md).
 
 ### Instant asset lock proof
 

@@ -120,7 +120,7 @@ console.log(`Masternode owner identity id (base64): ${base64Protx}`);
 
 ## Contested resource endpoints
 
-Contested resources are a special class of Dash Platform documents that require deterministic conflict resolution when multiple identities request the same logical resource (e.g., a DPNS name), or when multiple documents are entered for it. These resources are defined at the data contract level using [contested indexes](./data-contracts.md#contested-indices). See the [DPNS conflict resolution section](../explanations/dpns.md#conflict-resolution) for an example of how this works for premium DPNS names.
+Contested resources are a special class of Platform documents that require deterministic conflict resolution when multiple identities request the same logical resource (e.g., a Dash Platform Name Service (DPNS) name), or when multiple documents are entered for it. These resources are defined at the data contract level using [contested indexes](./data-contracts.md#contested-indices). See the [DPNS conflict resolution section](../explanations/dpns.md#conflict-resolution) for an example of how this works for premium DPNS names.
 
 The endpoints in this section allow clients to check the status of active contests, retrieve contestants, and obtain the outcome.
 
@@ -5652,7 +5652,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 `stateSync` was previously always returned, usually as an all-zero object. It is now omitted unless a snapshot-restore counter is non-zero.
 :::
 
-Retrieves status information related to Dash Platform.
+Retrieves status information related to Platform.
 
 **Returns**: Status details including version, node, chain, network, and state sync information.
 

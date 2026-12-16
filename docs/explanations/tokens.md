@@ -10,7 +10,7 @@ Dash Platform lets developers create and manage tokens (similar to ERC-20 style 
 
 ## Token features
 
-Dash Platform's token functionality provides a straightforward, account-based approach to creating and managing tokens that is much simpler than writing custom smart contracts. Features include:
+Platform's token functionality provides a straightforward, account-based approach to creating and managing tokens that is much simpler than writing custom smart contracts. Features include:
 
 - **Flexible [Configuration](#configuration)**: Localization, supply limits, admin rules, freeze/pause rules, etc.
 - **Access Control [Groups](#groups)**: Multi-party groups with user-defined thresholds support complex authorization schemes for token management
@@ -19,7 +19,7 @@ Dash Platform's token functionality provides a straightforward, account-based ap
 - **Token-Based Document [Fees](#token-based-fees)**: Charge tokens for an application's document actions (e.g., create, transfer), with options to burn tokens or reward the contract owner
 - **Optional [Shielded Pool](#shielded-pool)**: Let holders keep and move token balances privately in a pool dedicated to the token
 
-The following sections describe the features and configuration options available for token creators using Dash Platform.
+The following sections describe the features and configuration options available for token creators using Platform.
 
 ### Actions
 
@@ -261,7 +261,7 @@ Tokens have distribution rules to define how new tokens are introduced over time
 | [Perpetual Distribution](../protocol-ref/data-contract-token.md#perpetual-distribution-options) | Scheduled release of tokens based on block, time, or epoch intervals | *Emit 100 tokens every 20 blocks*, or *Halve the emission every year* | - Offers ongoing, dynamic token emission patterns.<br>- Supports variable rates (e.g., linear, steps).<br>- Emissions accrue on schedule and are always collected by the recipient via a [claim](#claim). |
 | [Once-per-identity Distribution](../protocol-ref/data-contract-token.md#once-per-identity-distribution) | Every identity may [claim](#claim) a fixed amount of the token once | *Airdrop 10 tokens to any identity that claims them* | - Set when the token is created and cannot be changed later<br>- Total payout is bounded only by `maxSupply`, so set a maximum supply<br>- Enabling it adds a [registration fee](../protocol-ref/data-contract-token.md#token-creation-fees) |
 
-Dash Platform also supports options to control the destination for newly minted tokens:
+Platform also supports options to control the destination for newly minted tokens:
 
 | Option | Description | Notes |
 | - | - | - |
@@ -300,7 +300,7 @@ When a group burns tokens, the tokens come from the balance of the member who pr
 
 ### Token-based fees
 
-Dash Platform allows developers to charge token fees for document-related actions (e.g., creating or transferring a document). This provides a way to monetize app usage or implement economic incentives using tokens. These fees are configured per document type in the data contract, and each document action (create, replace, delete, transfer, set price, purchase) can carry its own cost. Different document types in the same contract can therefore charge different amounts, or nothing at all.
+Platform allows developers to charge token fees for document-related actions (e.g., creating or transferring a document). This provides a way to monetize app usage or implement economic incentives using tokens. These fees are configured per document type in the data contract, and each document action (create, replace, delete, transfer, set price, purchase) can carry its own cost. Different document types in the same contract can therefore charge different amounts, or nothing at all.
 
 Examples:
 
@@ -321,7 +321,7 @@ A token payment must also respect the token's own configuration. A paused token 
 
 ## Token creation
 
-Creating a token on Dash Platform consists of creating a data contract, registering it on the network, and then creating tokens based on the schema defined in the data contract.
+Creating a token on Platform consists of creating a data contract, registering it on the network, and then creating tokens based on the schema defined in the data contract.
 
 When a contract that declares a token is registered, Platform automatically mints the token's configured base supply to the contract owner (or to the destination configured for new tokens). A single contract may declare more than one token; each token is identified by its position within the contract and configured independently. Ongoing changes to token balances - including further minting, burning, transfers, freezes, and claims - are performed through the [token state transitions](#actions).
 

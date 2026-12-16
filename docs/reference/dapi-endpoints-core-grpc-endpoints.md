@@ -778,7 +778,7 @@ DAPI decodes Dash Core v24 blocks and transactions, including version 3 provider
 :::
 
 :::{versionchanged} 5.1.0
-The stream can deliver more than one transaction with the same txid. Platform re-signs an asset unlock transaction (payload version 2 or later) when it expires, and the txid leaves out the quorum signing information, so every re-signed instance shares one txid. Core relays each instance, and the stream now delivers every distinct instance instead of only the first. Clients that deduplicate by txid should compare the full transaction instead. An instance already delivered during the historical replay is not sent again when it arrives live.
+The stream can deliver more than one transaction with the same txid. Dash Platform re-signs an asset unlock transaction (payload version 2 or later) when it expires, and the txid leaves out the quorum signing information, so every re-signed instance shares one txid. Core relays each instance, and the stream now delivers every distinct instance instead of only the first. Clients that deduplicate by txid should compare the full transaction instead. An instance already delivered during the historical replay is not sent again when it arrives live.
 :::
 
 **Returns**: streams the requested transaction information

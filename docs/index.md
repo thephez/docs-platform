@@ -4,7 +4,7 @@
 
 # Platform docs
 
-Welcome to the Dash Platform developer documentation. You'll find guides and documentation to help you start working with Dash Platform and building decentralized applications on Dash. This site focuses on the developer-facing concepts, tutorials, and API references for working with Platform's public network and open-source tooling.
+Welcome to the Dash Platform developer documentation. You'll find guides and documentation to help you start working with Platform and building decentralized applications on Dash. This site focuses on the developer-facing concepts, tutorials, and API references for working with Platform's public network and open-source tooling.
 
 :::{seealso}
 Looking for the current source tree or lower-level implementation details? See the [Dash Platform monorepo](https://github.com/dashpay/platform) and the [Dash Platform Book](https://dashpay.github.io/platform/).

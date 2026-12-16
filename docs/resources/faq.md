@@ -8,7 +8,7 @@
 
 :::{dropdown} What advantages does Dash Platform have over other projects?
 
-Dash Platform has numerous significant advantages, including:
+Platform has numerous significant advantages, including:
 
 - Simple onboarding: No need to write Solidity or deploy custom contracts.
 - Document-based schema design: Familiar JSON-based approach for [data contracts](../explanations/platform-protocol-data-contract.md) with built-in data validation instead of low-level smart contracts.
@@ -22,7 +22,7 @@ The current feature set already supports identities, names, structured applicati
 
 :::{dropdown} When will Dash Platform be available?
 
-It already is! Dash Platform [launched on mainnet](https://www.dash.org/news/dash-evolution-v1-0-0-release-announcement/) in Q3 2024 and has had multiple releases since then to add features such as [NFTs](../explanations/nft.md).
+It already is! Platform [launched on mainnet](https://www.dash.org/news/dash-evolution-v1-0-0-release-announcement/) in Q3 2024 and has had multiple releases since then to add features such as [NFTs](../explanations/nft.md).
 
 To see the current code and implementation work, check the [Dash Platform repository](https://github.com/dashpay/platform).
 
@@ -116,7 +116,7 @@ Locked names are [contested (premium) names](../explanations/dpns.md#conflict-re
 
 :::{dropdown} Can locked names be requested by someone else later?
 
-Locked names can no longer be requested or awarded in Dash Platform. The plan is to change this in future updates, but the exact details have not been defined.
+Locked names can no longer be requested or awarded in Platform. The plan is to change this in future updates, but the exact details have not been defined.
 :::
 
 :::{dropdown} What happens if there is a tie vote?
@@ -162,7 +162,7 @@ See the [DashPay page](../explanations/dashpay.md) and the [DashPay DIP](https:/
 
 :::{dropdown} Can someone tell when Dash is sent from one username to another?
 
-No. Although contact requests are public in Dash Platform, the extended public keys are encrypted in such a way that only the two users involved in a contact's two way relationship can decrypt those keys. This ensures that when any two users make payments in DashPay, only they know the sender and receiver while 3rd parties do not. This means that outside observers cannot link the identities involved in the transaction.
+No. Although contact requests are public in Platform, the extended public keys are encrypted in such a way that only the two users involved in a contact's two way relationship can decrypt those keys. This ensures that when any two users make payments in DashPay, only they know the sender and receiver while 3rd parties do not. This means that outside observers cannot link the identities involved in the transaction.
 
 See the [DashPay DIP](https://github.com/dashpay/dips/blob/master/dip-0015.md) for more details.
 
@@ -178,7 +178,7 @@ See the [DashPay DIP](https://github.com/dashpay/dips/blob/master/dip-0015.md#th
 
 :::{dropdown} Are contacts public? Can I look up someone's entire contact list on Platform?
 
-Contact request documents on Dash Platform are public. Certain details, like public keys, are encrypted to ensure payments between users cannot be linked to their username. However, it is possible to see what contact requests someone has sent and which ones they have accepted.
+Contact request documents on Platform are public. Certain details, like public keys, are encrypted to ensure payments between users cannot be linked to their username. However, it is possible to see what contact requests someone has sent and which ones they have accepted.
 
 The exception is a private contact request. It is stored as an encrypted entry paid for from the [shielded pool](../explanations/shielded-pool.md). Anyone can see that an entry was added, but not who sent it, who it is for, or what it holds. See [DashPay](../explanations/dashpay.md#details) for details.
 

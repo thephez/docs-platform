@@ -10,7 +10,7 @@ If you want a higher-level architectural walkthrough of the current Rust codebas
 
 ## SDKs
 
-These are the primary tools for developers building on Dash Platform. Package names and exact module layout can change over time, so treat the monorepo as the source of truth.
+These are the primary tools for developers building on Platform. Package names and exact module layout can change over time, so treat the monorepo as the source of truth.
 
 | Component | Description |
 | - | - |
@@ -47,7 +47,7 @@ Built-in data contracts used by the network.
 | Component | Description |
 | - | - |
 | [`dashpay-contract`](https://github.com/dashpay/platform/tree/master/packages/dashpay-contract) | DashPay contract documents JSON Schema |
-| [`dpns-contract`](https://github.com/dashpay/platform/tree/master/packages/dpns-contract) | DPNS contract documents JSON Schema |
+| [`dpns-contract`](https://github.com/dashpay/platform/tree/master/packages/dpns-contract) | Dash Platform Name Service (DPNS) contract documents JSON Schema |
 | [`app-connect-contract`](https://github.com/dashpay/platform/tree/master/packages/app-connect-contract) | Wallet's encrypted response to an app login request |
 | [`decision-proposals-contract`](https://github.com/dashpay/platform/tree/master/packages/decision-proposals-contract) | [Decision proposals](../explanations/decision-proposals.md): yes/no and multiple-choice questions that masternodes vote on |
 | [`document-history-contract`](https://github.com/dashpay/platform/tree/master/packages/document-history-contract) | Transfer, purchase, and price-change history for documents that opt in |
@@ -63,4 +63,4 @@ Built-in data contracts used by the network.
 All source code produced by Dash Core Group is located in two GitHub organizations:
 
 - [DashPay](https://github.com/dashpay) - Dash Core and Platform software and documentation
-- [Dashevo](https://github.com/dashevo) - Original source of Dash Platform development. Archived for historical reference
+- [Dashevo](https://github.com/dashevo) - Original source of Platform development. Archived for historical reference

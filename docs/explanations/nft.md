@@ -18,7 +18,7 @@ Platform's flexible design also provides more built-in management abilities than
 
 ## Dash NFT features
 
-The following sections describe the features and options available for NFT creators using Dash Platform.
+The following sections describe the features and options available for NFT creators using Platform.
 
 ```{eval-rst}
 .. _explanations-nft-transfer:
@@ -41,7 +41,7 @@ On a contract that declares [moderation](../explanations/platform-protocol-data-
 
 ### Creation restrictions
 
-To preserve the authenticity of NFTs, Dash Platform includes creation restriction options. This ensures that only authorized entities can create certain types of NFTs. For example, in the case of land ownership NFTs, a designated authority may be the only one that can issue tokens. Restriction options are:
+To preserve the authenticity of NFTs, Platform includes creation restriction options. This ensures that only authorized entities can create certain types of NFTs. For example, in the case of land ownership NFTs, a designated authority may be the only one that can issue tokens. Restriction options are:
 
 * **Owner Only**: Only the contract owner can create NFTs.
 * **No Creation Allowed**: NFT creation is disabled for this contract.
@@ -61,7 +61,7 @@ NFTs can be immutable or mutable, depending on their intended use. Immutable NFT
 
 ### Delete
 
-Since some NFTs may represent transient or consumable things, Dash Platform allows NFTs to be deleted. This is more efficient than the "burn" mechanism many projects use to make an NFT unusable and provides flexibility in managing assets that may no longer be needed or valid.
+Since some NFTs may represent transient or consumable things, Platform allows NFTs to be deleted. This is more efficient than the "burn" mechanism many projects use to make an NFT unusable and provides flexibility in managing assets that may no longer be needed or valid.
 
 Whether deletion is permitted is set when the document type is defined in the data contract and cannot be changed afterward. The one exception is a document type that keeps revision history, which may later turn deletion off unless its documents can be erased. Deleting a document whose type keeps revision history removes it from ordinary queries, but its past revisions stay readable through its history. If the type also allows erasing, the owner can then erase the deleted document to purge that history. See [Document Delete](../explanations/platform-protocol-document.md#document-delete).
 
@@ -75,7 +75,7 @@ Whether an NFT can be deleted also affects how other documents can reference it.
 
 ## NFT creation
 
-Creating an NFT on Dash Platform consists of creating a data contract, registering it on the network, and then creating NFT documents based on the schema defined in the data contract.
+Creating an NFT on Platform consists of creating a data contract, registering it on the network, and then creating NFT documents based on the schema defined in the data contract.
 
 ### Contract setup
 
@@ -95,10 +95,10 @@ NFTs are minted by creating new documents under the data contract. Each NFT is a
 
 ## NFT trading
 
-The trading process for Dash Platform NFTs is designed to be user-friendly and efficient by enabling direct transactions between users without requiring trusted third parties.
+The trading process for Platform NFTs is designed to be user-friendly and efficient by enabling direct transactions between users without requiring trusted third parties.
 
 Once an NFT is created, the owner can set a sale price to indicate the NFT is available for purchase. Interested buyers can then initiate a purchase by matching this set price. Upon completion of the transaction, the ownership of the NFT is automatically transferred to the buyer, and the sale price is reset to indicate the NFT is no longer available for purchase.
 
-Since the functionality needed to set a price, buy, and transfer ownership of NFTs is part of the protocol, the system handles all necessary trading operations directly. This provides an efficient trading experience that is integrated with the indexing and proof capabilities of Dash Platform.
+Since the functionality needed to set a price, buy, and transfer ownership of NFTs is part of the protocol, the system handles all necessary trading operations directly. This provides an efficient trading experience that is integrated with the indexing and proof capabilities of Platform.
 
 For example code, see the [set a document price](../tutorials/contracts-and-documents/set-a-document-price.md), [purchase documents](../tutorials/contracts-and-documents/purchase-documents.md), and [transfer documents](../tutorials/contracts-and-documents/transfer-documents.md) tutorials.

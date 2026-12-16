@@ -10,7 +10,7 @@ Dash Platform is a decentralized network that requires its own consensus algorit
 - **Fast reads**: Each block should update the state so that the data and cryptographic proofs can be read directly from the database. However, this needs to be done fast, so a consensus algorithm with faster reads is needed.  
 - **Data consistency**: Nodes should always respond with the same data for a given block height to negate instances of blockchain reorgs.
 
-Tendermint was selected as the consensus solution that most closely aligned with the requirements and goals of Dash Platform.
+Tendermint was selected as the consensus solution that most closely aligned with the requirements and goals of Platform.
 
 ## Tendermint
 
@@ -31,7 +31,7 @@ Tendermint has been mainly designed to enable efficient verification and authent
 
 :::{note}
 
-- In classic Tendermint, block execution occurs after commit, so state proofs appear in the subsequent block. Tenderdash (used by Dash Platform) performs same-block execution, so the committed block's `AppHash` already commits to the post-execution state.
+- In classic Tendermint, block execution occurs after commit, so state proofs appear in the subsequent block. Tenderdash (used by Platform) performs same-block execution, so the committed block's `AppHash` already commits to the post-execution state.
 - Information like the transaction results and the validator set is never directly included in the block - only their Merkle roots are.
 - Verification of a block requires a separate data structure to store this information. We call this the "State."
 - Block verification also requires access to the previous block.
@@ -58,10 +58,10 @@ As with Tendermint, Tenderdash provides Byzantine Fault Tolerant (BFT) State Mac
 - The members of a quorum operate somewhat like validators but do so more efficiently due to the pre-existing BLS threshold signature.
 - BLS threshold signing results in more compact block headers since only a single BLS threshold signature is required instead of individual signatures from each validator. Notably, this means that any client can easily verify the block signatures using the deterministic masternode list.
 - The validators' signature is produced by an LLMQ, which is secured by the Core blockchain's Proof-of-Work (PoW).
-- Validators can attach signatures over additional data to their votes in the same consensus round. Dash Platform uses this to have the quorum collectively sign withdrawal transactions, so funds leaving Platform carry a signature the Core chain can verify.
+- Validators can attach signatures over additional data to their votes in the same consensus round. Platform uses this to have the quorum collectively sign withdrawal transactions, so funds leaving Platform carry a signature the Core chain can verify.
 - While the chain waits for transactions, the proposer of the current round sends signed heartbeats to the other validators. If the heartbeats stop, the validators agree with a threshold signature to hand the round to the next proposer, so an offline proposer is replaced before new transactions arrive instead of delaying them.
 
-This allows Dash Platform to leverage the best of both worlds - the speed and finality of Tendermint and the security of PoW.
+This allows Platform to leverage the best of both worlds - the speed and finality of Tendermint and the security of PoW.
 
 ### Dynamic validator set rotation
 
@@ -85,4 +85,4 @@ Here are the differences between Tenderdash and Tendermint:
 - **Execution Timing**: Tenderdash facilitates same-block execution, optimizing transaction processing, whereas Tendermint traditionally relies on next-block execution.
 - **Consensus Module Refactoring**: Tenderdash has undergone a complete overhaul of its vote-extensions and consensus module, working diligently to eliminate deadlocks and increase stability.
 - **Dynamic Validator Management**: Tenderdash incorporates logic to actively connect with new validators in a set and disconnect those that are no longer in the validator set, thereby ensuring an adaptable and efficient network.
-- **Maintenance**: Tenderdash is maintained by Dash as a separate project with its own releases; each Dash Platform release pins a compatible Tenderdash version.
+- **Maintenance**: Tenderdash is maintained by Dash as a separate project with its own releases; each Platform release pins a compatible Tenderdash version.
