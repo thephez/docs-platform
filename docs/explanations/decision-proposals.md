@@ -68,4 +68,8 @@ Like other Platform queries, these results can be returned with [proofs](../expl
 
 ### Implementation
 
-Proposals and their constraints are defined in the [decision proposals data contract](https://github.com/dashpay/platform/blob/v5.1.1/packages/decision-proposals-contract/schema/v1/decision-proposals-contract-documents.json). It defines the `proposal` document type for yes/no proposals, and the `multipleChoiceProposal` and `choice` document types for multiple-choice proposals. Note: as a system data contract, the version active on a network is determined by that network's active protocol version.
+Proposals and their constraints are defined in the [decision proposals data contract](https://github.com/dashpay/platform/blob/v5.1.1/packages/decision-proposals-contract/schema/v1/decision-proposals-contract-documents.json). It defines the `proposal` document type for yes/no proposals, and the `multipleChoiceProposal` and `choice` document types for multiple-choice proposals.
+
+:::{note}
+As a system data contract, the version active on a network is determined by that network's active protocol version.
+:::

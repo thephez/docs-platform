@@ -263,20 +263,22 @@ grpcurl -proto protos/core/v0/core.proto \
 :::
 ::::
 
-::::{tab-set}
-:::{tab-item} Response (JavaScript)
+:::::{tab-set}
+::::{tab-item} Response (JavaScript)
 :sync: js-dapi-client
 
 ```shell
 020000002cbcf83b62913d56f605c0e581a48872839428c92e5eb76cd7ad94bcaf0b00007f11dcce14075520e8f74cc4ddf092b4e26ebd23b8d8665a1ae5bfc41b58fdb4c3a95e53ffff0f1ef37a00000101000000010000000000000000000000000000000000000000000000000000000000000000ffffffff0a510101062f503253482fffffffff0100743ba40b0000002321020131f38ae3eb0714531dbfc3f45491b4131d1211e3777177636388bb5a74c3e4ac00000000
 ```
 
-:::
+::::
 
-:::{tab-item} Response (gRPCurl)
+::::{tab-item} Response (gRPCurl)
 :sync: grpcurl
 
-Note: The gRPCurl response `block` data is Base64 encoded
+:::{note}
+The gRPCurl response `block` data is Base64 encoded
+:::
 
 ```json
 {
@@ -284,8 +286,8 @@ Note: The gRPCurl response `block` data is Base64 encoded
 }
 ```
 
-:::
 ::::
+:::::
 
 ### getBlockchainStatus
 
@@ -349,8 +351,8 @@ grpcurl -proto protos/core/v0/core.proto \
 :::
 ::::
 
-::::{tab-set}
-:::{tab-item} Response (JavaScript)
+:::::{tab-set}
+::::{tab-item} Response (JavaScript)
 :sync: js-dapi-client
 
 ```json
@@ -387,12 +389,14 @@ grpcurl -proto protos/core/v0/core.proto \
 }
 ```
 
-:::
+::::
 
-:::{tab-item} Response (gRPCurl)
+::::{tab-item} Response (gRPCurl)
 :sync: grpcurl
 
-Note: The gRPCurl response `bestBlockHash` and `chainWork` data is Base64 encoded.
+:::{note}
+The gRPCurl response `bestBlockHash` and `chainWork` data is Base64 encoded.
+:::
 
 ```json
 {
@@ -426,8 +430,8 @@ Note: The gRPCurl response `bestBlockHash` and `chainWork` data is Base64 encode
 }
 ```
 
-:::
 ::::
+:::::
 
 ### getMasternodeStatus
 
@@ -492,8 +496,8 @@ grpcurl -proto protos/core/v0/core.proto \
 :::
 ::::
 
-::::{tab-set}
-:::{tab-item} Response (JavaScript)
+:::::{tab-set}
+::::{tab-item} Response (JavaScript)
 :sync: js-dapi-client
 
 ```json
@@ -506,12 +510,14 @@ grpcurl -proto protos/core/v0/core.proto \
 }
 ```
 
-:::
+::::
 
-:::{tab-item} Response (gRPCurl)
+::::{tab-item} Response (gRPCurl)
 :sync: grpcurl
 
-Note: The gRPCurl response `proTxHash` data is Base64 encoded.
+:::{note}
+The gRPCurl response `proTxHash` data is Base64 encoded.
+:::
 
 ```json
 {
@@ -522,8 +528,8 @@ Note: The gRPCurl response `proTxHash` data is Base64 encoded.
 }
 ```
 
-:::
 ::::
+:::::
 
 ### getTransaction
 
@@ -596,8 +602,8 @@ grpcurl -proto protos/core/v0/core.proto \
 :::
 ::::
 
-::::{tab-set}
-:::{tab-item} Response (JavaScript)
+:::::{tab-set}
+::::{tab-item} Response (JavaScript)
 :sync: js-dapi-client
 
 ```text
@@ -627,12 +633,14 @@ GetTransactionResponse {
 }
 ```
 
-:::
+::::
 
-:::{tab-item} Response (gRPCurl)
+::::{tab-item} Response (gRPCurl)
 :sync: grpcurl
 
-Note: The gRPCurl response `transaction` and `blockHash` data are Base64 encoded
+:::{note}
+The gRPCurl response `transaction` and `blockHash` data are Base64 encoded
+:::
 
 ```json
 {
@@ -644,8 +652,8 @@ Note: The gRPCurl response `transaction` and `blockHash` data are Base64 encoded
 }
 ```
 
-:::
 ::::
+:::::
 
 ### subscribeToBlockHeadersWithChainLocks
 
@@ -693,11 +701,13 @@ grpcurl -proto protos/core/v0/core.proto \
 :::
 ::::
 
-::::{tab-set}
-:::{tab-item} Response (gRPCurl)
+:::::{tab-set}
+::::{tab-item} Response (gRPCurl)
 :sync: grpcurl
 
-Note: The gRPCurl response `chainlock` and `headers` data is Base64 encoded
+:::{note}
+The gRPCurl response `chainlock` and `headers` data is Base64 encoded
+:::
 
 ```json
 {
@@ -712,8 +722,8 @@ Note: The gRPCurl response `chainlock` and `headers` data is Base64 encoded
 }
 ```
 
-:::
 ::::
+:::::
 
 ### subscribeToMasternodeList
 
@@ -742,12 +752,15 @@ grpcurl -proto protos/core/v0/core.proto \
 :::
 ::::
 
-::::{tab-set}
-:::{tab-item} Response (gRPCurl)
+:::::{tab-set}
+::::{tab-item} Response (gRPCurl)
 :sync: grpcurl
 
-Note: The gRPCurl response `masternodeListDiff` data is Base64 encoded. This example shows one of
-the update messages following a new block.
+:::{note}
+The gRPCurl response `masternodeListDiff` data is Base64 encoded.
+:::
+
+This example shows one of the update messages following a new block.
 
 ```json
 {
@@ -755,8 +768,8 @@ the update messages following a new block.
 }
 ```
 
-:::
 ::::
+:::::
 
 ### subscribeToTransactionsWithProofs
 
@@ -883,8 +896,8 @@ grpcurl -proto protos/core/v0/core.proto \
 :::
 ::::
 
-::::{tab-set}
-:::{tab-item} Response (JavaScript)
+:::::{tab-set}
+::::{tab-item} Response (JavaScript)
 :sync: js-dapi-client
 
 ```text
@@ -895,11 +908,13 @@ Received 1 InstantSend lock message(s)
         InstantSend Lock #1: 010202b72745ae5d7a8a2ef7b02f37e921d479cf3a27a899bc9fefbdc4a9558db34400000000345fbdad892f72f9a03d0bca6999d3dd9b310cf029816c19968d0ec59ae90caa00000000ca0921f521075ca588738264440890ee3734246ee73c32990a6b9ca41c53ff9941e8984fdf68edb10a39140e045580bc19a871d6c62c624588fad31f1c0000008028345007268bcd091b39c6da8609e60817beb137b5a5a4335ace2b86661a570ee9cfb9a400c35c2ce5471a8edc33ae04d822dccb59d40135c975dbf0246261fcf2def2aa10d73d32592cb0f320edf06e66d012fe5b96335766bfb4e203fbbd
 ```
 
-:::
-:::{tab-item} Response (gRPCurl)
+::::
+::::{tab-item} Response (gRPCurl)
 :sync: grpcurl
 
-Note: The gRPCurl response `transactions` and `rawMerkleBlock` data is Base64 encoded
+:::{note}
+The gRPCurl response `transactions` and `rawMerkleBlock` data is Base64 encoded
+:::
 
 ```json
 {
@@ -915,8 +930,8 @@ Note: The gRPCurl response `transactions` and `rawMerkleBlock` data is Base64 en
 }
 ```
 
-:::
 ::::
+:::::
 
 ```{eval-rst}
 ..

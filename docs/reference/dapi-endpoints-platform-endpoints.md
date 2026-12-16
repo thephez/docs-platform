@@ -3484,12 +3484,14 @@ To search for identity keys, use the `search_key` request type. The options for 
 
 #### Example request and response
 
-::::{tab-set}
-:::{tab-item} gRPCurl (All keys)
+:::::{tab-set}
+::::{tab-item} gRPCurl (All keys)
 
 Request all identity keys
 
-Note: `identityId` must be represented in base64
+:::{attention}
+`identityId` must be represented in base64
+:::
 
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
@@ -3505,12 +3507,14 @@ grpcurl -proto protos/platform/v0/platform.proto \
   org.dash.platform.dapi.v0.Platform/getIdentityKeys
 ```
 
-:::
-:::{tab-item} gRPCurl (Specific keys)
+::::
+::::{tab-item} gRPCurl (Specific keys)
 
 Request specific keys
 
-Note: `identityId` must be represented in base64
+:::{attention}
+`identityId` must be represented in base64
+:::
 
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
@@ -3531,13 +3535,15 @@ grpcurl -proto protos/platform/v0/platform.proto \
   org.dash.platform.dapi.v0.Platform/getIdentityKeys
 ```
 
-:::
+::::
 
-:::{tab-item} gRPCurl (Search keys)
+::::{tab-item} gRPCurl (Search keys)
 
 Search keys
 
-Note: `identityId` must be represented in base64
+:::{attention}
+`identityId` must be represented in base64
+:::
 
 ```shell
 grpcurl -proto protos/platform/v0/platform.proto \
@@ -3562,8 +3568,8 @@ grpcurl -proto protos/platform/v0/platform.proto \
   org.dash.platform.dapi.v0.Platform/getIdentityKeys
 ```
 
-:::
 ::::
+:::::
 
 ::::{tab-set}
 :::{tab-item} Response (gRPCurl)

@@ -47,8 +47,10 @@ the current Rust codebase. It requests and verifies proofs by default, which req
 quorum public keys. The example below gets them from a local Dash Core node, so follow the
 instructions below to install Dash Core and run it on testnet. To verify proofs without running
 Dash Core, see [Using Dash Platform without Dash Core](#using-dash-platform-without-dash-core).
-**Note:** it is possible, although not recommended, to retrieve data from Dash Platform without
-proof verification.
+
+:::{note}
+It is possible, although not recommended, to retrieve data from Dash Platform without proof verification.
+:::
 
 - [Dash Core installation instructions](inv:user:std#dashcore-installation)
 - [Running Dash Core on Testnet](inv:user:std#dashcore-testnet)

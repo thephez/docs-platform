@@ -80,7 +80,9 @@ Masternodes also vote on [decision proposals](./decision-proposals.md), question
 
 Evonodes receive their Platform-specific block rewards and Platform fees with their masternode identity. The credits paid as state transition fees are distributed to masternode-related identities similar to how rewards are currently distributed to masternodes on the Core blockchain. Each masternode's share of an epoch's fees and rewards is paid to its owner identity. The protocol also defines a reward-sharing mechanism that lets a masternode owner direct portions of that payout to other identities. See the [data trigger reference](../protocol-ref/data-trigger.md#other-system-contract-triggers) for current restrictions on reward share records.
 
-Note: the payout key is associated with the masternode owner identity, so both the owner and payout keys should be controlled by the same party.
+:::{note}
+The payout key is associated with the masternode owner identity, so both the owner and payout keys should be controlled by the same party.
+:::
 
 ## Credits
 
