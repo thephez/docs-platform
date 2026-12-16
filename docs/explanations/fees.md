@@ -75,9 +75,9 @@ Platform supports a user fee increase that can be used to incentivize inclusion 
 
 ## Gas paid by the contract owner
 
-A document action paid for with a [token](../explanations/tokens.md#token-based-fees) can have its storage and processing fees paid by the data contract owner instead of the identity submitting it. The document type's token cost declares whether the contract owner pays, and the submitter can decline or request this sponsorship within what the document type offers. If the contract owner's balance cannot cover the fees, the transition either falls back to the submitter's balance or is rejected without a charge, depending on what the submitter requested. Requesting sponsorship from a document type that does not offer it is rejected, and the submitter pays for the rejection. A transition that fails validation is never sponsored.
+A document action paid for with a [token](../explanations/tokens.md#token-based-fees) can have its storage and processing fees paid by the data contract owner instead of the identity submitting it. The document type's token cost declares whether the contract owner pays, and the submitter can decline or request this sponsorship within what the document type offers. What happens when the contract owner cannot pay, or when a request does not match what the document type offers, is described in the [token payment info reference](../protocol-ref/document.md#token-payment-info).
 
-The contract owner never pays a [user fee increase](#user-fee-increase). The submitter chose it, so the submitter pays the extra processing fee it adds, and a transition whose submitter cannot cover that amount is rejected. Storage the contract owner sponsors is recorded under the contract owner, so its refunds go to the contract owner rather than to the document's owner.
+The contract owner never pays a [user fee increase](#user-fee-increase). The submitter chose it, so the submitter pays the extra processing fee it adds. Storage the contract owner sponsors is recorded under the contract owner, so its refunds go to the contract owner rather than to the document's owner.
 
 ## Formula
 
