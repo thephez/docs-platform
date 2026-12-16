@@ -410,7 +410,7 @@ export async function updateNote({
 
 ### Delete a note
 
-`deleteNote.ts` is the inverse of create—no fetch needed. `sdk.documents.delete` only needs enough identifying fields (`id`, `ownerId`, `dataContractId`, `documentTypeName`), not a full document, so we can skip the round-trip.
+`deleteNote.ts` is the inverse of create—no fetch needed. `sdk.documents.delete` only needs enough identifying fields (`id`, `ownerId`, `dataContractId`, `documentTypeName`), not a full document, so the function skips the round-trip.
 
 ```{code-block} typescript
 :caption: deleteNote.ts

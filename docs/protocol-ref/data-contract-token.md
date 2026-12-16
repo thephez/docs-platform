@@ -237,9 +237,9 @@ Each rule consists of the following parameters [defined in DPP](https://github.c
 | - | - |
 | `authorizedTo`<br>`MakeChange` | This is who is authorized to make such a change. Valid values are listed in the [authorized parties table](#authorized-parties). |
 | `adminActionTakers` | This is who is authorized to make such a change to the people authorized to make a change. Valid values are listed in the [authorized parties table](#authorized-parties). |
-| `changingAuthorized`<br>`ActionTakersTo`<br>`NoOneAllowed` | Are we allowed to change to no one in the future (default: false) |
-| `changingAdminAction`<br>`TakersToNoOneAllowed` | Are we allowed to change the admin action takers to no one in the future (default: false) |
-| `selfChangingAdmin`<br>`ActionTakersAllowed` | Can the admin action takers change themselves (default: false) |
+| `changingAuthorized`<br>`ActionTakersTo`<br>`NoOneAllowed` | Whether the authorized parties can later be changed to no one (default: false) |
+| `changingAdminAction`<br>`TakersToNoOneAllowed` | Whether the admin action takers can later be changed to no one (default: false) |
+| `selfChangingAdmin`<br>`ActionTakersAllowed` | Whether the admin action takers can change themselves (default: false) |
 
 #### Example
 

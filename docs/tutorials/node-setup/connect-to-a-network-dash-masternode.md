@@ -135,4 +135,4 @@ dashmate start
 
 ## Remote development network
 
-For development we recommend using either a local network created via dashmate as [described above](#local-network) or using testnet. While configuring a remote development network is possible using the Dash network deployment tool, it is beyond the scope of this documentation. For details regarding this tool, please refer to the [GitHub repository](https://github.com/dashpay/dash-network-deploy).
+For development, use either a local network created via dashmate as [described above](#local-network) or testnet. While configuring a remote development network is possible using the Dash network deployment tool, it is beyond the scope of this documentation. For details regarding this tool, please refer to the [GitHub repository](https://github.com/dashpay/dash-network-deploy).
