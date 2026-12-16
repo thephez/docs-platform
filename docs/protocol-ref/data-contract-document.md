@@ -86,7 +86,8 @@ Each document may have some fields that are required for the document to be vali
 ]
 ```
 
-**Example**  
+#### Example
+
 The following example (excerpt from the [DPNS contract's `domain` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L164-L173)) demonstrates a document with required fields:
 
 ```json
@@ -128,7 +129,7 @@ Each document may have transient fields that require validation but do not need 
 
 From protocol version 14, a replace also drops transient properties, and each entry must name a top-level property. No index, `findBy`, `where` (on its referenced side), `encryptedFor`, or `generatedFrom` may read a transient property ([meta-schema](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json#L2764-L2770)). From protocol version 15, a transient property also cannot be the property a document type [sums](#aggregate-query-flags), and a create on a type registered earlier that sums one is rejected ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/methods/validate_no_transient_summed_property/mod.rs)).
 
-**Example**  
+#### Example
 
 The following example (from the [DPNS contract's `domain` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L174-L176)) demonstrates a document that has 1 transient field:
 
@@ -352,7 +353,7 @@ The following template shows the required shape and commonly used optional field
 ]
 :::
 
-**Example**
+#### Example
 
 The following example (excerpt from the [DPNS contract's `preorder` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L217-L228)) creates an index named `ownerAndNameHash` on the `$ownerId` and `nameHash` properties and enforces uniqueness of each combination across all documents of that type:
 
@@ -431,7 +432,7 @@ From protocol version 15, registration also rejects a contested index that its i
 
 A contract registered earlier with a contested index that breaks one of the first two rules keeps it, but its updates are rejected like a registration ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/index/contest_decided_by_values.rs#L12-L24), [rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/index/contest_keyed_by_top_level_properties.rs)). If such a contest is not decided by its index values (the first rule), a create outside the contest is rejected while a contest is under way whose unique index entry the create would share, since the contest awards that entry when it ends. This applies only when the create holds a value for every index property, so it could address the contest's vote poll ([rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/batch/action_validation/document/document_create_transition_action/state_v3/mod.rs#L91-L183)).
 
-**Example**
+##### Example
 
 This example (from the [DPNS contract's `domain` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L23-L32)) demonstrates the use of a contested index:
 
@@ -660,7 +661,7 @@ A transition for a priced action must state the declared fee in its [`$actionFee
 
 :::
 
-**Example**
+### Example
 
 The following example (from the [DPNS contract's `domain` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L2-L9)) demonstrates the use of several configuration options:
 
@@ -749,7 +750,7 @@ The flags are read only when the contract validates against the v2 or later docu
 
 A document type that declares `private` holds fixed-size encrypted entries instead of documents. Entries are appended only by the private document create from shielded pool state transition (type `29`, see [Private Document Create From Shielded Pool](./shielded-pool.md#private-document-create-from-shielded-pool)), which is paid from the shielded pool and names no identity. Nobody owns, replaces, or deletes an entry, and Platform never reads inside one: recipients find their entries by trying to decrypt each one. The type's `properties` describe the plaintext so clients can decode it, and are checked at registration like any schema but never against an entry ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/private_document.rs#L1-L9)).
 
-**Example**
+### Example
 
 The following example (from the [DashPay contract's `privateContactRequest` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dashpay-contract/schema/v3/dashpay.schema.json#L315-L364), with descriptions removed) defines a private document type:
 

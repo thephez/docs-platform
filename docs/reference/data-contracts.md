@@ -66,7 +66,7 @@ Dash Platform provides an advanced level of security and control by enabling the
 These security options can be set at the root level of the data contract or the root level of specific documents within the contract depending on requirements.
 :::
 
-**Example**
+### Example
 
 The following example (from the [DashPay contract's `contactRequest` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dashpay-contract/schema/v3/dashpay.schema.json#L170-L174)) demonstrates the use of both key-related options at the document level:
 
@@ -163,7 +163,7 @@ Document types can opt into aggregate queries with the flags `documentsCountable
 
 :::
 
-**Example**
+#### Example
 
 The following example (from the [DPNS contract's `domain` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L2-L9)) demonstrates the use of several configuration options:
 
@@ -276,7 +276,8 @@ const contractDocuments = {
 
 Each document may have some fields that are required for the document to be valid and other optional fields. Required fields are defined via the `required` array, which contains a list of the field names that must be present in the document. The `required` object should only be included for documents with at least one required property.
 
-**Example**  
+##### Example
+
 The following example (excerpt from the [DPNS contract's `domain` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L164-L173)) demonstrates a document that has defined required fields:
 
 ```json
@@ -300,7 +301,7 @@ Each document may have transient fields that require validation but do not need 
 A replace also drops transient properties, and each entry must name a top-level property. No index, `findBy`, `where` (on its referenced side), `encryptedFor`, or `generatedFrom` may read a transient property. See [Transient Properties](../protocol-ref/data-contract-document.md#transient-properties) in the protocol reference.
 :::
 
-**Example**  
+##### Example
 
 The following example (from the [DPNS contract's `domain` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L174-L176)) demonstrates a document that has 1 transient field:
 
@@ -393,7 +394,7 @@ The table below describes the properties used to configure a contested index:
 
 From protocol version 15, a contested index must be decided and keyed by its own top-level properties, and a document type that keeps history cannot have one. See [Contested Indices](../protocol-ref/data-contract-document.md#contested-indices) for the registration rules.
 
-**Example**
+##### Example
 
 This example (from the [DPNS contract's `domain` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L23-L32)) demonstrates the use of a contested index:
 
@@ -486,7 +487,8 @@ For performance and security reasons, indices have the following constraints. Th
 | Maximum number of elements in an indexed typed array | [16](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L225), or [4](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/system_limits/v4.rs#L226) when the index also has a `timeRange` or `integerRange` (protocol version 14) |
 | Usage of `$id` in an index [disallowed](https://github.com/dashpay/platform/pull/178) | N/A |
 
-**Example**  
+##### Example
+
 The following example (excerpt from the [DPNS contract's `preorder` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dpns-contract/schema/v3/dpns-contract-documents.json#L217-L228)) creates an index on the `$ownerId` and `nameHash` properties that also enforces uniqueness of each combination across all documents of that type:
 
 ```json

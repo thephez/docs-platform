@@ -19,7 +19,7 @@ Identities consist of multiple objects that are described in the following secti
 
 See the [identity implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/identity/v0/mod.rs#L41-L47) for more details.
 
-**Example Identity**
+### Example identity
 
 ```json
 {
@@ -172,7 +172,7 @@ The total cost to create an identity is:
 Total = identity_create_base_cost + asset_lock_base_cost + (number_of_keys × identity_key_in_creation_cost)
 ```
 
-**Examples**:
+#### Examples
 
 - 1 key: 2,000,000 + 200,000,000 + 6,500,000 = **208,500,000 credits** (0.002085 Dash)
 - 2 keys: 2,000,000 + 200,000,000 + 13,000,000 = **215,000,000 credits** (0.00215 Dash)

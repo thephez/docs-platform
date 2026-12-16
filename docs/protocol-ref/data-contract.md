@@ -3133,7 +3133,7 @@ Dash Platform provides an advanced level of security and control by enabling the
 These security options can be set at the root level of the data contract or the root level of specific documents within the contract depending on requirements.
 :::
 
-**Example**
+##### Example
 
 The following example (from the [DashPay contract's `contactRequest` document](https://github.com/dashpay/platform/blob/v5.1.1/packages/dashpay-contract/schema/v3/dashpay.schema.json#L170-L174)) demonstrates the use of both key-related options at the document level:
 
@@ -3174,7 +3174,7 @@ Whoever may moderate the contract cannot be banned, suspended, or warned, and ot
 
 Ban, suspend, and warn actions require the matching list. A moderation declaration must keep at least one list or include a document type whose `moderatorAbilities` grants its moderators an ability; otherwise the contract is rejected.
 
-**Example**
+#### Example
 
 ```json
 "config": {
@@ -3269,7 +3269,7 @@ When submitting a group-authorized action, the transition includes:
 - **Governance**: Implement weighted voting for configuration changes
 - **Security**: Distribute control to prevent single points of failure
 
-**Example: 2-of-3 Multisig**
+#### Example: 2-of-3 multisig
 
 ```json
 {
