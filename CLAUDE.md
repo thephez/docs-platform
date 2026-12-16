@@ -94,7 +94,7 @@ Follow [STYLE.md](STYLE.md) for all content under `docs/`. It supplements the Go
 - Write "Dash Platform" at the first mention in a page, then "Platform". Use lowercase "platform" only for the generic word.
 - In tutorials, address the reader as "you" and write steps as commands. Don't narrate with "we".
 - Don't put version labels in `docs/explanations/`. Keep explanations conceptual, put edge cases in reference or protocol-ref, and don't mention removed features.
-- Put stacked `versionadded`/`versionchanged` notes oldest first. Inline labels use `**Added in X.Y.Z.**`, except on the DAPI endpoint overview page (see below).
+- Put stacked `versionadded`/`versionchanged` notes oldest first. Inline labels use `**Added in X.Y.Z.**`, except on the DAPI endpoint overview page (see "DAPI endpoint reference" in STYLE.md).
 - Don't pad table columns. Put each paragraph on one line.
 - Use straight quotes and apostrophes, not curly ones. Don't insert non-breaking or zero-width spaces.
 - Apply STYLE.md to the text you add or change. Don't restyle the rest of an existing page.
@@ -124,8 +124,7 @@ The DAPI endpoint reference is split between an overview page (`docs/reference/d
 When you add or materially update an entry on a detail page, also update the matching row on `dapi-endpoints.md`:
 
 - Keep the description in sync between the two pages.
-- Prefix the overview row's description with `**Added in Dash Platform vX.Y.Z**` (new endpoints) or `**Updated in Dash Platform vX.Y.Z**` (modified endpoints), followed by `<br>` and the description. Use **bold** for the current major release's annotations; older major releases use *italics*.
-- For a whole new endpoint group, wrap the new section in a `:::{versionadded} X.Y.Z` admonition above its table — see Security Groups, Tokens, Address System, and Shielded Transactions for the pattern.
+- Add or update the row's version label, and for a whole new endpoint group its `versionadded` admonition. The formats are in the "DAPI endpoint reference" section of [STYLE.md](STYLE.md).
 
 For the full per-release endpoint review process (proto diff, example refresh, demoting annotations to italics), see [RELEASE.md](RELEASE.md).
 
