@@ -32,7 +32,7 @@ Standard Dash transactions moving Dash on the core blockchain ledger
 
 The first transaction in a block. Always created by a miner, it includes a single coinbase.
 
-## Core Chain
+## Core chain
 
 Layer 1 blockchain used for payments, governance, and providing the foundation for tier 2 masternode infrastructure (LLMQs, DML, PoSe, etc.)
 

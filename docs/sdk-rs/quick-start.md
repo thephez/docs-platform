@@ -1,4 +1,4 @@
-# Quick Start
+# Quick start
 
 ## Prerequisites
 
@@ -14,7 +14,7 @@ wget https://github.com/protocolbuffers/protobuf/releases/download/v34.1/protoc-
 sudo unzip protoc-*-linux-x86_64.zip -d /usr/local
 ```
 
-### Install Rustup
+### Install rustup
 
 Rustup is the [recommended tool](https://www.rust-lang.org/tools/install) to install Rust and keep it updated. To download Rustup and install Rust, run the following in your terminal, then follow the on-screen instructions:
   
