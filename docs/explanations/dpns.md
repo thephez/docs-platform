@@ -37,7 +37,7 @@ In the registration phase, the domain name (e.g. `alice.dash`) is submitted in f
 
 ### Conflict resolution
 
-Since some names may be popular, the registration process includes a voting mechanism to resolve conflicts when multiple identities request the same name. For these names, an earlier pre-order does not take priority: every identity holding its own valid pre-order of the name can join the contest, and the masternode vote decides between them. Identities requesting premium names must pay a fee of 0.1 DASH to cover the masternode voting costs. Once a contest has 250 contenders, the fee for each new contender doubles, and it doubles again for every 50 contenders after that, up to the limit of 1,000 contenders per contest.
+Since some names may be popular, the registration process includes a voting mechanism to resolve conflicts when multiple identities request the same name. For these names, an earlier pre-order does not take priority: every identity holding its own valid pre-order of the name can join the contest, and the masternode vote decides between them. Identities requesting premium names must pay a fee of 0.1 DASH to cover the masternode voting costs. The fee rises as a contest attracts more contenders, and the number of contenders is capped. See [Contested indices](../protocol-ref/data-contract-document.md#contested-indices) for the exact schedule and limit.
 
 :::{note}
 This process only applies to valid names that meet the following conditions:
@@ -64,7 +64,7 @@ As with governance voting, evonode votes are worth four, and regular masternode 
 
 After voting ends, the name is either awarded to one of the identities or locked. The outcome is based on which item receives the most votes.
 
-Assuming masternodes do not vote to lock, the identity receiving the most votes takes ownership of the name. However, if the vote locks the name, no identity receives it. If only one identity requests the name, they will receive it even if no masternodes vote. If lock votes tie with the leading identity, the identity wins; ties between identities are resolved deterministically by the protocol.
+Assuming masternodes do not vote to lock, the identity receiving the most votes takes ownership of the name. However, if the vote locks the name, no identity receives it. If only one identity requests the name, they will receive it even if no masternodes vote. Ties are settled by fixed protocol rules, described in [Contested indices](../protocol-ref/data-contract-document.md#contested-indices).
 
 :::{note}
 Locked names cannot currently be re-requested or awarded. This policy may be revisited in future Platform releases.
