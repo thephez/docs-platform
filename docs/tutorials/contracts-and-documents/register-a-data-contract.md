@@ -36,9 +36,9 @@ The fifth tab shows a data contract configured to store contract history. This a
 The sixth tab shows a data contract configured for creating NFTs. It allows documents to be deleted, transferred, or traded. It also limits document creation to the contract owner. See the [NFT explanation section](../../explanations/nft.md) for more details about NFTs on Platform.
 
 :::{attention}
-Since Platform v0.25.16, each document property must assign `position` value to support [backwards compatibility](https://github.com/dashpay/platform/pull/1594) for contract updates.
+Each document property must assign a `position` value to support [backwards compatibility](https://github.com/dashpay/platform/pull/1594) for contract updates.
 
-Since Platform v0.23, an index can [only use the ascending order](https://github.com/dashpay/platform/pull/435) (`asc`). Future updates will remove this restriction.
+An index can [only use the ascending order](https://github.com/dashpay/platform/pull/435) (`asc`).
 :::
 
 ::::{tab-set}
