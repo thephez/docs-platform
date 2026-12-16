@@ -113,7 +113,7 @@ State transitions must be cryptographically signed to prove that an authorized p
 | [Identity](#signing-with-identity) | Batch, Contract create, Contract update, Identity update, Identity credit transfer, Identity credit transfer to addresses, Identity credit withdrawal, Masternode vote, Shield from identity\*\*, Identity key limits update, Contract user moderation, Contract fee claim |
 | [Asset lock](#signing-with-asset-lock) | Identity create, Identity top-up, Address funding from asset lock\*, Shield from asset lock\*\* |
 | [Address witness](#signing-with-address-witness) | Identity create from addresses, Identity top-up from addresses, Address funds transfer, Address credit withdrawal, Address funding from asset lock\*, Shield\*\* |
-| [Shielded (Orchard)](shielded-pool.md#shielded-transition-signing) | Shield\*\*, Shielded transfer, Unshield, Shield from asset lock\*\*, Shielded withdrawal, Identity create from shielded pool, Shield from identity\*\*, Identity top up from shielded pool, Token shielded transfer with shielded fee, Token unshield with shielded fee, Token purchase from shielded pool, Private document create from shielded pool |
+| [Shielded (Orchard)](shielded-pool.md#shielded-transition-signing) | Shield\*\*, Shielded transfer, Unshield, Shield from asset lock\*\*, Shielded withdrawal, Identity create from shielded pool, Shield from identity\*\*, Identity top-up from shielded pool, Token shielded transfer with shielded fee, Token unshield with shielded fee, Token purchase from shielded pool, Private document create from shielded pool |
 
 \* Address funding from asset lock requires both an asset lock signature and address witnesses (`input_witnesses`).
 
