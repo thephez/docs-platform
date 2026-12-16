@@ -202,7 +202,7 @@ The following example document create transition and subsequent table demonstrat
 | `$type` | Document [base transition](#document-base-transition) |
 | `$identityContractNonce` | Document [base transition](#document-base-transition) |
 | `$entropy` | Document [create transition](#document-create-transition) |
-| `message` | Data Contract (the `message` document defined in the referenced data contract -`5wpZAEWndYcTeuwZpkmSa8s49cHXU5q2DhdibesxFSu8`) |
+| `message` | Data contract (the `message` document defined in the referenced data contract -`5wpZAEWndYcTeuwZpkmSa8s49cHXU5q2DhdibesxFSu8`) |
 
 ### Document replace transition
 
@@ -240,7 +240,7 @@ The following example document replace transition and subsequent table demonstra
 | `$type` | Document [base transition](#document-base-transition) |
 | `$identityContractNonce` | Document [base transition](#document-base-transition) |
 | `$revision` | Document revision |
-| `message` | Data Contract (the `message` document defined in the referenced data contract -`5wpZAEWndYcTeuwZpkmSa8s49cHXU5q2DhdibesxFSu8`) |
+| `message` | Data contract (the `message` document defined in the referenced data contract -`5wpZAEWndYcTeuwZpkmSa8s49cHXU5q2DhdibesxFSu8`) |
 
 ### Document delete transition
 

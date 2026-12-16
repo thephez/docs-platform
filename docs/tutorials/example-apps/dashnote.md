@@ -40,8 +40,8 @@ If you just want the mental model: read the architecture table, then `createNote
 
 - [General prerequisites](../introduction.md#prerequisites) (Node.js / Evo SDK installed)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md) — Dashnote re-uses `setupDashClient-core.mjs`
-- A registered identity: [Register an Identity](../identities-and-names/register-an-identity.md)
-- Familiarity with data contracts: [Register a Data Contract](../contracts-and-documents/register-a-data-contract.md)
+- A registered identity: [Register an identity](../identities-and-names/register-an-identity.md)
+- Familiarity with data contracts: [Register a data contract](../contracts-and-documents/register-a-data-contract.md)
 - Node >= 22 and a funded testnet identity (BIP-39 mnemonic + identity index) for write operations
 - Read-only browse works without any credentials against the bundled default contract
 

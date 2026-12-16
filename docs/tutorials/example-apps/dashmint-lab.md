@@ -40,8 +40,8 @@ If you just want the mental model: read the architecture table, then `contract.t
 
 - [General prerequisites](../introduction.md#prerequisites) (Node.js / Evo SDK installed)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md) — DashMint re-uses `setupDashClient-core.mjs`
-- A registered identity: [Register an Identity](../identities-and-names/register-an-identity.md)
-- Familiarity with data contracts: [Register a Data Contract](../contracts-and-documents/register-a-data-contract.md) — particularly the NFT tab
+- A registered identity: [Register an identity](../identities-and-names/register-an-identity.md)
+- Familiarity with data contracts: [Register a data contract](../contracts-and-documents/register-a-data-contract.md) — particularly the NFT tab
 - Node >= 22 and a funded testnet identity (BIP-39 mnemonic + identity index)
 - DashMint tokens on the active contract if you want to mint on an existing contract. Registering a fresh contract starts it with 100 DashMint tokens owned by the registering identity.
 - (Optional) A second funded identity to test cross-profile transfer and purchase
@@ -853,7 +853,7 @@ export async function transferDashMintTokens({
 
 ### What makes this an NFT contract
 
-The card data contract defines one document type (`card`) with four fields and three indices. Three top-level settings control its NFT behavior: `transferable: 1` lets owners send cards to other identities, `tradeMode: 1` enables the built-in price/purchase flow, and `creationRestrictionMode: 0` leaves creation open. Scarcity comes from `tokenCost.create`, so any identity can mint when it can pay and burn 1 DashMint token. See the {ref}`NFT explanation <explanations-dash-nfts>` for what each flag does, and the [NFT tab in Register a Data Contract](../contracts-and-documents/register-a-data-contract.md) for the schema in JSON form.
+The card data contract defines one document type (`card`) with four fields and three indices. Three top-level settings control its NFT behavior: `transferable: 1` lets owners send cards to other identities, `tradeMode: 1` enables the built-in price/purchase flow, and `creationRestrictionMode: 0` leaves creation open. Scarcity comes from `tokenCost.create`, so any identity can mint when it can pay and burn 1 DashMint token. See the {ref}`NFT explanation <explanations-dash-nfts>` for what each flag does, and the [NFT tab in Register a data contract](../contracts-and-documents/register-a-data-contract.md) for the schema in JSON form.
 
 ### How the app registers or reuses the contract
 

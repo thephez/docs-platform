@@ -807,7 +807,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ### getDataContract
 
-**Returns**: [Data Contract](../explanations/platform-protocol-data-contract.md) information for the requested data contract
+**Returns**: [Data contract](../explanations/platform-protocol-data-contract.md) information for the requested data contract
 
 #### Parameters
 
@@ -1111,7 +1111,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 An empty `ids` array is now rejected with `INVALID_ARGUMENT` on proved requests.
 :::
 
-**Returns**: [Data Contract](../explanations/platform-protocol-data-contract.md) information for the requested data contracts
+**Returns**: [Data contract](../explanations/platform-protocol-data-contract.md) information for the requested data contracts
 
 #### Parameters
 
@@ -1180,7 +1180,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 Enumerates every data contract on Platform, one page at a time, in ascending contract ID order.
 
-**Returns**: A page of [Data Contract](../explanations/platform-protocol-data-contract.md) entries, each with the contract ID and (unless `ids_only` is set) the serialized contract, or a cryptographic proof. The response uses the same `GetDataContractsResponse` message as [`getDataContracts`](#getdatacontracts).
+**Returns**: A page of [data contract](../explanations/platform-protocol-data-contract.md) entries, each with the contract ID and (unless `ids_only` is set) the serialized contract, or a cryptographic proof. The response uses the same `GetDataContractsResponse` message as [`getDataContracts`](#getdatacontracts).
 
 #### Parameters
 
@@ -1410,7 +1410,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 A `limit` outside 1 to 10 is now rejected with `INVALID_ARGUMENT`, and a non-zero `offset` is rejected with `INVALID_ARGUMENT` on proved requests.
 :::
 
-**Returns**: [Data Contract](../explanations/platform-protocol-data-contract.md) information for the requested data contract
+**Returns**: [Data contract](../explanations/platform-protocol-data-contract.md) information for the requested data contract
 
 #### Parameters
 
@@ -3091,7 +3091,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ### getIdentityBalance
 
-**Returns**: Credit balance for the requested [Identity](../explanations/identity.md)
+**Returns**: Credit balance for the requested [identity](../explanations/identity.md)
 
 #### Parameters
 
@@ -3146,7 +3146,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ### getIdentityBalanceAndRevision
 
-**Returns**: Credit balance and identity revision for the requested [Identity](../explanations/identity.md)
+**Returns**: Credit balance and identity revision for the requested [identity](../explanations/identity.md)
 
 #### Parameters
 
@@ -3333,7 +3333,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ### getIdentityContractNonce
 
-**Returns**: Current contract nonce for the requested [Identity](../explanations/identity.md)
+**Returns**: Current contract nonce for the requested [identity](../explanations/identity.md)
 
 #### Parameters
 
@@ -3423,7 +3423,7 @@ Current identity contract nonce: 0
 
 ### getIdentityKeys
 
-**Returns**: Keys for an [Identity](../explanations/identity.md).
+**Returns**: Keys for an [identity](../explanations/identity.md).
 
 #### Parameters
 
@@ -3607,7 +3607,7 @@ All keys
 :::{versionadded} 5.0.0
 :::
 
-Returns what is left of the credit budgets of an identity's keys. From protocol version 14, a non-master authentication key can carry a total credit budget (see [Identity keys](../explanations/identity.md#keys)). Spending against a budget doesn't modify the stored key, so the remaining budget is tracked separately and read with this endpoint.
+Returns what is left of the credit budgets of an identity's keys. From protocol version 14, a non-master authentication key can carry a total credit budget (see [identity keys](../explanations/identity.md#keys)). Spending against a budget doesn't modify the stored key, so the remaining budget is tracked separately and read with this endpoint.
 
 **Returns**: One entry per requested key, in key ID order, or a cryptographic proof. Each entry contains the `key_id` and its `remaining_budget` in credits. `remaining_budget` is absent when the key has no budget, or when the key or identity does not exist. A `remaining_budget` of `0` means the key can no longer sign transitions.
 
@@ -3681,7 +3681,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 
 ### getIdentityNonce
 
-**Returns**: Current nonce for the requested [Identity](../explanations/identity.md)
+**Returns**: Current nonce for the requested [identity](../explanations/identity.md)
 
 #### Parameters
 
@@ -3844,7 +3844,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 On proved requests, an empty `identities_ids` array is now rejected with `INVALID_ARGUMENT`, and `purposes` is now required and must not be empty.
 :::
 
-**Returns**: Keys associated to a specific contract for multiple [Identities](../explanations/identity.md).
+**Returns**: Keys associated to a specific contract for multiple [identities](../explanations/identity.md).
 
 #### Parameters
 

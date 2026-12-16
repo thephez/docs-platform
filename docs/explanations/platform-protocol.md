@@ -24,7 +24,7 @@ A data contract is a database schema that a developer needs to register with Pla
 Dash's data contracts support backwards-compatible modifications after their initial deployment unlike many smart contract based systems. This provides developers with additional flexibility when designing applications.
 :::
 
-For additional detail, see the [Data Contract](../explanations/platform-protocol-data-contract.md) explanation.
+For additional detail, see the [Data contract](../explanations/platform-protocol-data-contract.md) explanation.
 
 ### Document
 
@@ -55,7 +55,7 @@ In addition to documents, a data contract may declare:
 * **Keywords**: contract-level discovery terms that allow contracts to be searched and surfaced by clients
 * **Description**: an optional human-readable summary of the contract, used alongside keywords when contracts are surfaced to users
 
-For additional detail, see the [Data Contract](../explanations/platform-protocol-data-contract.md) explanation.
+For additional detail, see the [Data contract](../explanations/platform-protocol-data-contract.md) explanation.
 
 ## Versions
 

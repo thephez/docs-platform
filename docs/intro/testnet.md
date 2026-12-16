@@ -21,7 +21,7 @@ The Dash Platform features available on testnet include:
 - [Dash Platform Name Service](../explanations/dpns.md) (DPNS): a data contract and supporting logic for name registration
 - [Identities](../explanations/identity.md): creation of identities
 - [Names](../explanations/dpns.md): creation of DPNS names that link to an identity
-- [Data Contracts](../explanations/platform-protocol-data-contract.md): creation of data contracts
+- [Data contracts](../explanations/platform-protocol-data-contract.md): creation of data contracts
 - [Documents](../explanations/platform-protocol-document.md): used to store/update/delete data associated with data contracts
 - [DashPay](../explanations/dashpay.md): a data contract enabling a decentralized application that creates bidirectional direct settlement payment channels between identities and supports contact (name) based payments
 - [Tokens](../explanations/tokens.md): creation and management of tokens (similar to ERC-20 style assets) using data contracts, without writing smart contracts
