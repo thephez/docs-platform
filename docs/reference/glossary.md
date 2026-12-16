@@ -246,7 +246,7 @@ Dash fork of [Tendermint](https://tendermint.com/core) modified for use in Dash 
 
 A global testing environment in which developers can obtain and spend Dash that has no real-world value on a network that is very similar to the Dash [mainnet](#mainnet). See the <a href="https://docs.dash.org/en/stable/docs/core/examples/testing-applications.html" target="_blank">Testing Applications page</a> for a more detailed description of network types.
 
-See: [Intro to Testnet](../intro/testnet.md) for more information
+See: [Intro to testnet](../intro/testnet.md) for more information
 
 ## Time-range index
 
