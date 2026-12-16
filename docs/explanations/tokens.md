@@ -144,8 +144,8 @@ When creating a token, you define its configuration using the following paramete
 #### Display conventions
 
 - The token name in multiple languages, how to capitalize it, singular vs. plural form, etc.
-- An English (`en`) localization is required and serves as the fallback for languages the token does not define. Singular and plural names must be 3-25 characters.
-- How many decimal places the token uses (limited to 16)
+- An English (`en`) localization is required and serves as the fallback for languages the token does not define. See [Convention constraints](../protocol-ref/data-contract-token.md#convention-constraints) for name lengths and other limits.
+- How many decimal places the token uses
 
 #### Token supply
 
@@ -184,7 +184,7 @@ When creating a token, you define its configuration using the following paramete
 - A token can have its own shielded pool that lets holders keep and move balances privately. See [Shielded pool actions](#shielded-pool-actions) and the [Shielded Pool](./shielded-pool.md#token-shielded-pools) explanation.
 - The pool can only be enabled when the token is created. It cannot be added to or removed from an existing token.
 - Notes in the pool belong to no identity's balance, so they cannot be frozen. A token with a pool must therefore permanently disable freezing: its freeze, unfreeze, and destroy frozen funds rules must authorize no one. Pausing the token still applies to the pool.
-- The token can require the pool to hold a minimum number of notes (at most 250) before tokens may leave it. No minimum is required by default. The minimum can be changed later only if the token's change rules authorize someone to change it.
+- The token can require the pool to hold a minimum number of notes, up to a [protocol limit](../protocol-ref/data-contract-token.md#shielded-pool), before tokens may leave it. No minimum is required by default. The minimum can be changed later only if the token's change rules authorize someone to change it.
 
 #### Main control group
 
@@ -275,13 +275,9 @@ Perpetual distributions can also target evonodes as a group rather than a single
 
 Groups can be used to distribute token configuration and update authorization across multiple identities. Each group defines a set of member identities, the voting power of each member, and the required power threshold to authorize an action.
 
-- Each group member is assigned an integer power. No member may have a power of zero.
+- Each group member is assigned an integer power.
 - The group itself has a required power threshold to authorize an action.
-- A group must have at least two members.
-- No member's power may exceed the group's required threshold, so no single member can be given more weight than the threshold itself.
-- The required threshold must be between 1 and 65535, and the members' combined power must be able to reach it.
-- If some members have power equal to the threshold (and so can act alone), the remaining members must still be able to reach the threshold together.
-- Groups can currently have up to 256 members, each with a maximum power of 65535 (2^16 - 1).
+- The group's size, its members' powers, and its threshold must stay within limits that keep the threshold reachable. See [Data contract groups](../protocol-ref/data-contract.md#data-contract-groups) for the exact rules.
 - Changes to a token (e.g., mint, burn, freeze) can be configured so they require group authorization. This is done by assigning the group under the [token rule configuration](#rules).
 
 #### Example
