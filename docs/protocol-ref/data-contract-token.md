@@ -51,7 +51,7 @@ Token creation incurs specific fees based on which token features are used:
 | Token registration | [0.1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v2.rs#L11) | Base fee for adding a token to a contract |
 | Perpetual distribution | [0.1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v2.rs#L12) | Fee for enabling perpetual distribution |
 | Pre-programmed distribution | [0.1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v2.rs#L13) | Fee for enabling pre-programmed distribution |
-| Once-per-identity distribution | [0.1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v3.rs#L8) | **Added in 5.0.0.** Fee for enabling a [once-per-identity distribution](#once-per-identity-distribution) |
+| Once-per-identity distribution | [0.1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v3.rs#L8) | Fee for enabling a [once-per-identity distribution](#once-per-identity-distribution). **Added in 5.0.0.** |
 | Search keyword fee | [0.1](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/fee/data_contract_registration/v2.rs#L15) | Per keyword fee for including search keywords |
 
 ## Assigning position
@@ -143,7 +143,7 @@ From protocol version 14, a token added to an existing contract by a [contract u
 | --- | --- | --- | --- |
 | `startAsPaused` | boolean | false | Whether the token begins in a paused state where tokens cannot be transferred |
 | `allowTransferToFrozenBalance` | boolean | true | Whether minting and transfers to frozen balances are permitted |
-| `transferable` | boolean | true | **Added in 5.0.0.** Whether holders may transfer the token to another identity. When `false`, every [token transfer](token.md#token-transfer-transition) is rejected, only document types in the token's own contract may charge it as a [token cost](data-contract-document.md#token-costs), and only by burning it, and the token cannot have a [shielded pool](#shielded-pool). Minting, claims, direct purchases, burns, and freezes work as configured. Fixed when the token is created. Requires token configuration format version `1` |
+| `transferable` | boolean | true | Whether holders may transfer the token to another identity. When `false`, every [token transfer](token.md#token-transfer-transition) is rejected, only document types in the token's own contract may charge it as a [token cost](data-contract-document.md#token-costs), and only by burning it, and the token cannot have a [shielded pool](#shielded-pool). Minting, claims, direct purchases, burns, and freezes work as configured. Fixed when the token is created. Requires token configuration format version `1`. **Added in 5.0.0.** |
 
 ### Control group management
 
@@ -277,7 +277,7 @@ Tokens support the following change control rules:
 | `unfreezeRules` | Controls who can unfreeze token balances |
 | `destroyFrozenFundsRules` | Controls who can destroy frozen funds |
 | `emergencyActionRules` | Controls who can execute emergency actions |
-| `minimumPoolNotesForOutgoingChangeRules` | **Added in 5.0.0.** Controls who can change the [shielded pool](#shielded-pool) outgoing notes threshold |
+| `minimumPoolNotesForOutgoingChangeRules` | Controls who can change the [shielded pool](#shielded-pool) outgoing notes threshold. **Added in 5.0.0.** |
 
 #### Example
 
@@ -308,7 +308,7 @@ Distribution rules govern how tokens are created, allocated, and priced within P
 | `mintingAllowChoosingDestinationRules` | object | Change control rules for destination choice |
 | `preProgrammedDistribution` | object | Scheduled token allocations at predetermined timestamps |
 | `changeDirectPurchasePricingRules` | object | Change control rules for direct purchase pricing |
-| `oncePerIdentityDistribution` | object | **Added in 5.0.0.** A fixed amount every identity may claim once. See [Once-Per-Identity Distribution](#once-per-identity-distribution) |
+| `oncePerIdentityDistribution` | object | A fixed amount every identity may claim once. See [Once-Per-Identity Distribution](#once-per-identity-distribution). **Added in 5.0.0.** |
 
 ### Perpetual distribution
 

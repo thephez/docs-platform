@@ -350,8 +350,8 @@ The document object represents the data provided by Platform in response to a qu
 | $updatedAt<br>CoreBlockHeight | unsigned integer (32 bits) | No | Core block height at the document's last update, if required by the schema |
 | $transferredAt<br>CoreBlockHeight | unsigned integer (32 bits) | No | Core block height when document was last transferred, if required by the schema |
 | `$creatorId` | array | No | Identity of the document creator (32 bytes), if required by the document type schema |
-| `$moderatedAt` | unsigned integer (64 bits) | No | **Added in 5.0.0.** Time (in milliseconds) a moderator last wrote the properties the document type lists in [`moderatorAbilities.changeFields`](./data-contract-document.md#moderator-abilities). Absent until a moderator writes them. |
-| `$moderatedBy` | array | No | **Added in 5.0.0.** [Identity](../protocol-ref/identity.md) of the moderator that last wrote those properties (32 bytes). Set together with `$moderatedAt`. |
+| `$moderatedAt` | unsigned integer (64 bits) | No | Time (in milliseconds) a moderator last wrote the properties the document type lists in [`moderatorAbilities.changeFields`](./data-contract-document.md#moderator-abilities). Absent until a moderator writes them. **Added in 5.0.0.** |
+| `$moderatedBy` | array | No | [Identity](../protocol-ref/identity.md) of the moderator that last wrote those properties (32 bytes). Set together with `$moderatedAt`. **Added in 5.0.0.** |
 | `$contractVersion` | unsigned integer (32 bits) | No | Data contract version the document's stored bytes conform to. Set by Platform on create and replace and kept on transfer and purchase. Present when the document type uses `requiredSince`; absent for documents stored before this field existed. |
 
 ### Example document object

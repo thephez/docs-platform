@@ -4121,8 +4121,8 @@ Retrieves a list of actions performed by a specific group within a contract.
 | | `emergency_action` | Performs emergency actions like pausing or resuming the contract. |
 | | `token_config_update` | Updates token configuration settings. |
 | | `update_price` | Updates the token's direct purchase price (fixed or tiered). |
-| | `mint_to_pool` | **Added in 5.0.0.** Mints new tokens straight into the token's shielded pool. Protocol version 14+. |
-| | `burn_from_pool` | **Added in 5.0.0.** Burns notes held in the token's shielded pool. Protocol version 14+. |
+| | `mint_to_pool` | Mints new tokens straight into the token's shielded pool. Protocol version 14+. **Added in 5.0.0.** |
+| | `burn_from_pool` | Burns notes held in the token's shielded pool. Protocol version 14+. **Added in 5.0.0.** |
 | **DocumentEvent** | `create` | Represents the creation of a document. |
 | **ContractEvent** | `update` | Represents updates to a contract. |
 
@@ -4606,7 +4606,7 @@ DAPI throttles shielded state transitions (those carrying Orchard actions) from 
 | --- | --- | --- | --- |
 | `state_transition_hash` | Bytes | Yes | Hash of the state transition. Must be exactly 32 bytes (the SHA-256 of the serialized state transition). |
 | `prove` | Boolean | No | Set to `true` to request a proof. The data requested is encoded as part of the proof in the response. |
-| `request_user_balance` | Boolean | No | **Added in 5.0.0.** Set to `true` to receive, without a proof, the credit balance of the identity that owns the state transition after it executed. Ignored when `prove` is `true`. |
+| `request_user_balance` | Boolean | No | Set to `true` to receive, without a proof, the credit balance of the identity that owns the state transition after it executed. Ignored when `prove` is `true`. **Added in 5.0.0.** |
 
 :::{versionadded} 4.1.0
 A `state_transition_hash` of any length other than 32 bytes is now rejected with `INVALID_ARGUMENT`. Previously only an empty hash was rejected, so a truncated or differently derived hash was accepted and simply never matched, causing the call to wait until it timed out.
@@ -6951,7 +6951,7 @@ Returns encrypted notes from the shielded pool for a specified range. Clients us
 | `start_index` | Integer | Yes | The index of the first note to retrieve. Must be chunk-aligned: a multiple of the note commitment tree's MMR chunk size (2048). A non-aligned value is rejected with `InvalidArgument` |
 | `count` | Integer | Yes | The number of notes to retrieve, capped at 8,192 (4 MMR chunks of 2,048 notes each). A `count` of `0` or one above the cap is silently treated as a request for the maximum rather than rejected |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested notes |
-| `token_id` | Bytes | No | **Added in 5.0.0.** The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints) |
+| `token_id` | Bytes | No | The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints). **Added in 5.0.0.** |
 
 Because `start_index` must land on an MMR chunk boundary, paginate by advancing `start_index` in multiples of the chunk size rather than by the number of notes actually returned.
 
@@ -7028,7 +7028,7 @@ Returns the commitment tree anchors currently retained by the node for the shiel
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested anchors |
-| `token_id` | Bytes | No | **Added in 5.0.0.** The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints) |
+| `token_id` | Bytes | No | The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints). **Added in 5.0.0.** |
 
 The response covers the [node's retention window](../protocol-ref/shielded-pool.md#anchors) rather than the full history of the pool: older anchors are pruned, so the retained set is bounded by the retention and pruning policy.
 
@@ -7096,7 +7096,7 @@ Returns the most recent commitment tree anchor for the shielded pool.
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested anchor |
-| `token_id` | Bytes | No | **Added in 5.0.0.** The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints) |
+| `token_id` | Bytes | No | The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints). **Added in 5.0.0.** |
 
 If no anchor has been recorded on the chain yet, the unproved response returns an all-zero 32-byte `anchor` as an "absent" sentinel rather than omitting the field or returning an error. Treat an all-zero anchor as "no anchor available" and do not use it for proof generation.
 
@@ -7154,7 +7154,7 @@ Returns the total balance held in the shielded pool.
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested pool state |
-| `token_id` | Bytes | No | **Added in 5.0.0.** The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints) |
+| `token_id` | Bytes | No | The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints). **Added in 5.0.0.** |
 
 #### Example request and response
 
@@ -7210,7 +7210,7 @@ Returns the count of leaves in the shielded notes commitment tree. Wallets use t
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested count |
-| `token_id` | Bytes | No | **Added in 5.0.0.** The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints) |
+| `token_id` | Bytes | No | The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints). **Added in 5.0.0.** |
 
 #### Example request and response
 
@@ -7267,7 +7267,7 @@ Returns the spent status of specified nullifiers. Clients use this to determine 
 | --- | --- | --- | --- |
 | `nullifiers` | Array of Bytes | Yes | The nullifiers to query. Must contain between 1 and 100 entries, each exactly 32 bytes. An empty list or a wrong-length entry is rejected with `InvalidArgument`; more than 100 entries is rejected as an invalid limit |
 | `prove` | Boolean | No | Set to `true` to receive a proof that contains the requested nullifier statuses |
-| `token_id` | Bytes | No | **Added in 5.0.0.** The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints) |
+| `token_id` | Bytes | No | The 32-byte ID of a token whose own shielded pool to query. Omit to query the credit shielded pool. See [token shielded pools](#shielded-transaction-endpoints). **Added in 5.0.0.** |
 
 #### Example request and response
 
