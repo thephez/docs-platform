@@ -44,7 +44,7 @@ When a note is created for a recipient, Platform stores an **encrypted note payl
 
 ### Actions and the action-count limit
 
-A shielded transition is composed of one or more **actions**. Each action structurally pairs one spend (consuming a prior note) with one output (creating a new note), bundled together so observers cannot tell which spend funded which output. The consensus rules cap a single shielded transition at **16 actions**. In practice the ~20 KiB (20,480-byte) state-transition size budget is the binding limit: because the Halo 2 proof grows with each action, a real transition fits only around 6 actions well before it reaches the 16-action cap.
+A shielded transition is composed of one or more **actions**. Each action structurally pairs one spend (consuming a prior note) with one output (creating a new note), bundled together so observers cannot tell which spend funded which output. The consensus rules cap the number of actions in a single shielded transition, but in practice the state transition size limit is reached first, because the Halo 2 proof grows with each action. See [Max shielded transition actions](../protocol-ref/protocol-constants.md#system-limits) for both limits.
 
 ## Transition types
 
@@ -102,7 +102,7 @@ A token gets a pool only if its configuration enables one when the token is crea
 
 Most token pool operations are [token actions](./tokens.md#shielded-pool-actions) inside a batch transition. An identity signs the batch and pays its fee in credits. These actions let holders shield, transfer within the pool, and unshield. Authorized minters can mint into the pool and authorized burners can burn notes held in it. Distribution recipients can claim into the pool, and buyers can purchase tokens directly into it. Document actions that charge a token cost can also be paid from the token's pool. Three separate transitions move tokens without any identity: a shielded transfer within the token's pool, an unshield to an identity's token balance, and a direct purchase into the pool. Each pays its fee, and for a purchase the price, from the credit shielded pool. The credit pool's other exits have no token equivalent: tokens cannot be withdrawn to Dash Core or used to create or top up an identity.
 
-A token pool's privacy depends on that token's activity alone. Its anonymity set is the notes in that pool, not every note on Platform. The credit pool's fixed minimum note count for outgoing transitions does not apply to token pools. Instead, each token's creator can set its own minimum, up to 250 notes. By default no minimum is set, so tokens can leave a new pool as soon as it holds a single note.
+A token pool's privacy depends on that token's activity alone. Its anonymity set is the notes in that pool, not every note on Platform. The credit pool's fixed minimum note count for outgoing transitions does not apply to token pools. Instead, each token's creator can set its own minimum, within a protocol limit (see the token's [shielded pool settings](../protocol-ref/data-contract-token.md#shielded-pool)). By default no minimum is set, so tokens can leave a new pool as soon as it holds a single note.
 
 The [shielded endpoints](../reference/dapi-endpoints-platform-endpoints.md#shielded-transaction-endpoints) accept an optional token ID to read a token's pool instead of the credit pool.
 
