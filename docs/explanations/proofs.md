@@ -83,9 +83,9 @@ Platform supports proofs for all core data types:
 - Document queries with multiple results
 - Proof of document absence (data doesn't exist)
 - Document history (for document types that retain history), including whether the document has been deleted or is being erased
-- Aggregate values over a document set (count, sum, average) — see [Aggregate Proofs](#aggregate-proofs) below
+- Aggregate values over a document set (count, sum, average)—see [Aggregate Proofs](#aggregate-proofs) below
 - Ranked and value-filtered aggregate results (the top groups by an aggregate, or the groups whose aggregate falls within a range)
-- Composed results of dependent queries answered together — see [Composed Proofs](#composed-proofs) below
+- Composed results of dependent queries answered together—see [Composed Proofs](#composed-proofs) below
 - Pages of a [private document type's](../explanations/platform-protocol-document.md#private-documents) encrypted entries
 
 ### Tokens
@@ -122,7 +122,7 @@ Platform supports proofs for all core data types:
 
 ### Blocks
 
-- Blocks and the state transitions they hold, with their execution results, proven by the signed block header and the validator quorum's signature rather than a GroveDB proof — see [Tenderdash block proofs](../reference/platform-proofs.md#tenderdash-block-proofs)
+- Blocks and the state transitions they hold, with their execution results, proven by the signed block header and the validator quorum's signature rather than a GroveDB proof—see [Tenderdash block proofs](../reference/platform-proofs.md#tenderdash-block-proofs)
 
 ### System state
 
@@ -133,7 +133,7 @@ Platform supports proofs for all core data types:
 
 ## Aggregate proofs
 
-Beyond proving the existence and contents of individual documents, Platform can produce verifiable answers to aggregate queries — questions about a *set* of documents, answered with one or more aggregate values instead of a list. This avoids streaming and verifying every matching document just to learn how many there are or what they sum to.
+Beyond proving the existence and contents of individual documents, Platform can produce verifiable answers to aggregate queries—questions about a *set* of documents, answered with one or more aggregate values instead of a list. This avoids streaming and verifying every matching document just to learn how many there are or what they sum to.
 
 These aggregate primitives are supported:
 

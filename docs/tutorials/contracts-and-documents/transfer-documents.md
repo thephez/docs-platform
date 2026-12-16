@@ -95,5 +95,5 @@ Document transfers use the authentication key returned by `keyManager.getAuth()`
 See [Name transfers and sales](../../explanations/dpns.md#name-transfers-and-sales), [NFT transfer and trade](../../explanations/nft.md#transfer-and-trade), and the [document transfer protocol reference](../../protocol-ref/document.md#document-transfer-transition).
 
 :::{seealso}
-See this in an example app: [DashMint Lab — Transfer a card](../example-apps/dashmint-lab.md#transfer-a-card).
+See this in an example app: [DashMint Lab—Transfer a card](../example-apps/dashmint-lab.md#transfer-a-card).
 :::

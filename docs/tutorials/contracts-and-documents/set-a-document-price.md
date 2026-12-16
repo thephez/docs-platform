@@ -90,5 +90,5 @@ The tutorial requires a price of at least 1 credit because a price of 0 doesn't 
 See [Name transfers and sales](../../explanations/dpns.md#name-transfers-and-sales), [NFT transfer and trade](../../explanations/nft.md#transfer-and-trade), and the [document update-price protocol reference](../../protocol-ref/document.md#document-update-price-transition).
 
 :::{seealso}
-See this in an example app: [DashMint Lab — Set a sale price](../example-apps/dashmint-lab.md#set-a-sale-price).
+See this in an example app: [DashMint Lab—Set a sale price](../example-apps/dashmint-lab.md#set-a-sale-price).
 :::

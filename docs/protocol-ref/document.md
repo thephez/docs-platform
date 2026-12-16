@@ -18,7 +18,7 @@ All document transitions include the [document base transition fields](#document
 
 ### Document base transition
 
-The following fields are included in all document transitions. Note that `$action` is present in the JSON wire format as a type discriminator (see [Document Transition Action](#document-transition-action)) but is not a stored field in the base transition structure — it is derived from the transition variant type.
+The following fields are included in all document transitions. Note that `$action` is present in the JSON wire format as a type discriminator (see [Document Transition Action](#document-transition-action)) but is not a stored field in the base transition structure—it is derived from the transition variant type.
 
 | Field | Type | Size | Description |
 | --- | --- | --- | --- |

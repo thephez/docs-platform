@@ -168,7 +168,7 @@ The process to sign state transitions using an identity consists of the followin
 Address-based state transitions (types 10-12, 14) use address witnesses to prove ownership of Platform addresses. Unlike identity-signed transitions, these do not require an existing identity. Instead, each input address requires a corresponding witness containing cryptographic proof of address ownership.
 
 :::{note}
-Identity credit transfer to addresses (type 9) is **not** signed with address witnesses — it uses identity signing because it requires an existing identity.
+Identity credit transfer to addresses (type 9) is **not** signed with address witnesses—it uses identity signing because it requires an existing identity.
 :::
 
 The process to sign state transitions using address witnesses consists of the following steps:

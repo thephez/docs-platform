@@ -685,7 +685,7 @@ The following example (from the [DPNS contract's `domain` document](https://gith
 :::{versionadded} 4.0.0
 :::
 
-Document types can opt into aggregate query support (count / sum / average) through flags at the document-type root and on individual [index objects](#document-indices). These flags control the underlying storage layout — once set on a published contract they cannot be changed by a contract update.
+Document types can opt into aggregate query support (count / sum / average) through flags at the document-type root and on individual [index objects](#document-indices). These flags control the underlying storage layout—once set on a published contract they cannot be changed by a contract update.
 
 ### Document-type flags
 
@@ -720,7 +720,7 @@ Properties named by `documentsSummable`, `documentsAverageable`, `summable`, or 
 
 From protocol version 15, a summed property whose `minimum` and `maximum` do not both lie within ±2^27 must declare a `minimum` of at least 0, and the document type must declare `documentsSummable` or `documentsAverageable` on it. Types that allow no document creation (`creationRestrictionMode: 2`) are exempt ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/v3/mod.rs#L1697-L1776)). Platform reads that total before a create, or a replace that raises the property, and rejects a write that would take it past the largest signed 64-bit value divided by the number of summed index entries one document adds ([rs-drive-abci](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-drive-abci/src/execution/validation/state_transition/state_transitions/batch/action_validation/document/document_type_sum_validation/mod.rs#L114-L164)). A type whose summed property is not declared within ±2^27 keeps its sums in sum trees with 128-bit totals, so its [SUM and AVG queries](../reference/query-syntax.md#aggregate-queries) can return sums past the 64-bit range ([rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/src/data_contract/document_type/class_methods/try_from_schema/v3/mod.rs#L1833-L1874)). The wider totals do not raise the limit on writes, so only a type exempt from it, whose documents Platform itself writes, reaches such sums. That width is fixed when the type is registered, so a contract update cannot change the property's bounds in a way that changes it. A transient property cannot be summed.
 
-The averageable flags desugar to the underlying count + sum flags during contract parsing — same on-disk layout — so authors who think in terms of averages get a single flag and downstream code paths (insert, query, estimation) stay unchanged. If both `documentsAverageable` and `documentsSummable` are set, they must name the same property.
+The averageable flags desugar to the underlying count + sum flags during contract parsing—same on-disk layout—so authors who think in terms of averages get a single flag and downstream code paths (insert, query, estimation) stay unchanged. If both `documentsAverageable` and `documentsSummable` are set, they must name the same property.
 
 These flags were introduced in the v1 document meta-schema and carry forward unchanged into v2 and v3. They are rejected when applied to pre-v12 contracts. The current v3 meta-schema, including these flags and the ranked keywords, is defined [in rs-dpp](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-dpp/schema/meta_schemas/document/v3/document-meta.json).
 

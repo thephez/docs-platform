@@ -8,10 +8,10 @@ This tutorial shows how to configure the client and key managers for use in the 
 
 ## Code
 
-Save the following two modules side-by-side — <a href="https://github.com/dashpay/platform-tutorials/blob/main/setupDashClient-core.mjs" target="_blank">setupDashClient-core.mjs</a> and <a href="https://github.com/dashpay/platform-tutorials/blob/main/setupDashClient.mjs" target="_blank">setupDashClient.mjs</a> — in the same directory. Later Node tutorials import from `setupDashClient.mjs`; browser apps can import from `setupDashClient-core.mjs` directly.
+Save the following two modules side-by-side—<a href="https://github.com/dashpay/platform-tutorials/blob/main/setupDashClient-core.mjs" target="_blank">setupDashClient-core.mjs</a> and <a href="https://github.com/dashpay/platform-tutorials/blob/main/setupDashClient.mjs" target="_blank">setupDashClient.mjs</a>—in the same directory. Later Node tutorials import from `setupDashClient.mjs`; browser apps can import from `setupDashClient-core.mjs` directly.
 
 :::{attention}
-After saving, open `setupDashClient.mjs` (the wrapper) and set your mnemonic in the `clientConfig` section near the top of the file — either edit the value directly or create a `.env` file with `PLATFORM_MNEMONIC`. The core file has no configuration to edit.
+After saving, open `setupDashClient.mjs` (the wrapper) and set your mnemonic in the `clientConfig` section near the top of the file—either edit the value directly or create a `.env` file with `PLATFORM_MNEMONIC`. The core file has no configuration to edit.
 :::
 
 ### Browser-safe core
@@ -765,7 +765,7 @@ The setup is split across two files so the same code can run under Node and in t
 
 - **`createClient()`**: creates a connected SDK instance for a given network (testnet, mainnet, or local).
 
-- **`IdentityKeyManager`**: derives 5 standard identity keys from your mnemonic using DIP-9 key paths. Each key serves a specific purpose (authentication, transfers, encryption). Call methods like `getAuth()` to get `{ identity, identityKey, signer }` — everything the SDK needs to sign and submit a transaction.
+- **`IdentityKeyManager`**: derives 5 standard identity keys from your mnemonic using DIP-9 key paths. Each key serves a specific purpose (authentication, transfers, encryption). Call methods like `getAuth()` to get `{ identity, identityKey, signer }`—everything the SDK needs to sign and submit a transaction.
 
 - **`AddressKeyManager`**: derives Dash Platform address keys from your mnemonic using BIP44 paths. These addresses hold credits on Platform (layer 2) and are used for identity creation, top-ups, and credit transfers between addresses.
 

@@ -38,7 +38,7 @@ Visit the [Evo SDK site](https://evo-sdk.dash.org/) to run queries against live 
 
 For end-to-end walkthroughs of example apps built on the SDK, see:
 
-- [DashMint Lab](example-apps/dashmint-lab.md) — NFT marketplace exercising mint / transfer / price / purchase / burn
-- [Dashnote](example-apps/dashnote.md) — personal notes app demonstrating the document CRUD lifecycle
+- [DashMint Lab](example-apps/dashmint-lab.md)—NFT marketplace exercising mint / transfer / price / purchase / burn
+- [Dashnote](example-apps/dashnote.md)—personal notes app demonstrating the document CRUD lifecycle
 
 Each app's source lives in the [`platform-tutorials`](https://github.com/dashpay/platform-tutorials/tree/main/example-apps) repo.

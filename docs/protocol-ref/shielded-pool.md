@@ -48,7 +48,7 @@ See the [Orchard bundle primitives in rs-dpp](https://github.com/dashpay/platfor
 
 ### Actions
 
-Each Orchard action structurally contains one spend and one output. The spend consumes a previously created note (revealing its nullifier), while the output creates a new note (publishing its commitment). Although paired in the same struct, observers cannot link which prior note was spent or what value the new note holds — the zero-knowledge proof ensures privacy.
+Each Orchard action structurally contains one spend and one output. The spend consumes a previously created note (revealing its nullifier), while the output creates a new note (publishing its commitment). Although paired in the same struct, observers cannot link which prior note was spent or what value the new note holds—the zero-knowledge proof ensures privacy.
 
 Each action publishes:
 
@@ -57,9 +57,9 @@ Each action publishes:
 | `nullifier` | array of bytes | 32 bytes | Unique tag derived from the spent note. Used to prevent double-spending |
 | `rk` | array of bytes | 32 bytes | Randomized verification key for the action's spend authorization signature |
 | `cmx` | array of bytes | 32 bytes | Extracted note commitment for the new note |
-| `encryptedNote` | array of bytes | 216 bytes | Encrypted note payload — 32-byte ephemeral public key + 104-byte note ciphertext + 80-byte out-of-band ciphertext |
+| `encryptedNote` | array of bytes | 216 bytes | Encrypted note payload—32-byte ephemeral public key + 104-byte note ciphertext + 80-byte out-of-band ciphertext |
 | `cvNet` | array of bytes | 32 bytes | Net value commitment (Pedersen commitment to the action's value contribution) |
-| `spendAuthSig` | array of bytes | 64 bytes | Per-action spend authorization signature — see [Shielded Transition Signing](#shielded-transition-signing) |
+| `spendAuthSig` | array of bytes | 64 bytes | Per-action spend authorization signature—see [Shielded Transition Signing](#shielded-transition-signing) |
 
 Each action permanently stores [344 bytes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/drive_abci_versions/drive_abci_validation_versions/v9.rs#L438-L440) (312 bytes in the note commitment tree + 32 bytes in the nullifier tree). The [minimum shielded fee](protocol-constants.md#shielded-fees) charges a per-action storage allowance of `shielded_storage_bytes_per_action` bytes at the storage rate: 344 bytes through protocol version 13, and [550 bytes](https://github.com/dashpay/platform/blob/v5.1.1/packages/rs-platform-version/src/version/drive_abci_versions/drive_abci_validation_versions/v10.rs#L511) from protocol version 14 to cover tree framing overhead.
 
@@ -138,12 +138,12 @@ See the [implementation in rs-dpp](https://github.com/dashpay/platform/blob/v5.1
 
 ### Shielded transfer
 
-Move credits within the pool between notes. There is no transparent surface — to an outside observer, only the Orchard bundle is visible.
+Move credits within the pool between notes. There is no transparent surface—to an outside observer, only the Orchard bundle is visible.
 
 | Field | Type | Size | Description |
 | --- | --- | --- | --- |
 | `actions` | array | Varies | Orchard [actions](#actions) |
-| `valueBalance` | unsigned integer | 64 bits | Net value balance — the fee amount extracted from the shielded pool for this transition |
+| `valueBalance` | unsigned integer | 64 bits | Net value balance—the fee amount extracted from the shielded pool for this transition |
 | `anchor` | array of bytes | 32 bytes | [Anchor](#anchors) |
 | `proof` | array of bytes | Varies | Halo 2 proof |
 | `bindingSignature` | array of bytes | 64 bytes | RedPallas binding signature |
@@ -233,7 +233,7 @@ Create a new identity funded directly from the shielded pool. The spend nullifie
 | `anchor` | array of bytes | 32 bytes | [Anchor](#anchors) |
 | `proof` | array of bytes | Varies | Halo 2 proof |
 | `bindingSignature` | array of bytes | 64 bytes | RedPallas binding signature |
-| `sendToAddressOnCreationFailure` | Platform address | Varies | Fallback [Platform address](address-system.md#platform-address) credited (minus a penalty) if identity creation fails a stateful check. The spend is still final — the denomination leaves the pool regardless |
+| `sendToAddressOnCreationFailure` | Platform address | Varies | Fallback [Platform address](address-system.md#platform-address) credited (minus a penalty) if identity creation fails a stateful check. The spend is still final—the denomination leaves the pool regardless |
 | `identityId` | array of bytes | 32 bytes | The ID of the new identity, derived as `double_sha256` over the sorted spend nullifiers, then re-derived and checked at consensus |
 
 :::{note}
@@ -456,7 +456,7 @@ Unshield, Shielded Withdrawal, Identity Create From Shielded Pool, Identity Top 
 
 Several shielded transitions also carry transparent signatures over the transparent side of the transition:
 
-- **Shield** includes an array of [address witnesses](address-system.md#address-witness) (`inputWitnesses`) — one per address input. Each witness proves control of its corresponding Platform address. Address witness signatures are excluded from the bytes that feed the Platform sighash (they sign the Platform sighash output, not vice-versa).
+- **Shield** includes an array of [address witnesses](address-system.md#address-witness) (`inputWitnesses`)—one per address input. Each witness proves control of its corresponding Platform address. Address witness signatures are excluded from the bytes that feed the Platform sighash (they sign the Platform sighash output, not vice-versa).
 - **Shield from Asset Lock** includes a 65-byte ECDSA `signature` proving control of the L1 asset-locked output, in the same form used by [Identity Create](identity.md#identity-create). The signature is excluded from the bytes that feed the Platform sighash.
 - **Shield from Identity** includes an identity `signature` and `signaturePublicKeyId`, in the same form used by [identity credit transfer](identity.md#identity-credit-transfer). Both are excluded from the signable bytes; the signature covers the Orchard bundle together with the identity and nonce.
 

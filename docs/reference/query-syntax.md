@@ -62,7 +62,7 @@ Valid fields consist of the indices defined for the document being queried. For 
 | `>=` | Matches values that are greater than or equal to a specified value |
 | `>` | Matches values that are greater than a specified value |
 | `in` | Matches all document(s) where the value of the field equals any value in the specified array <br>The array must contain between 1 and 100 values, with no duplicates. Empty arrays, oversized arrays, and duplicate values are rejected with `InvalidInClause` |
-| `Between` | Matches values between two bounds (inclusive on both sides) — value must be a two-element array `[lower, upper]` with `lower < upper` |
+| `Between` | Matches values between two bounds (inclusive on both sides)—value must be a two-element array `[lower, upper]` with `lower < upper` |
 | `BetweenExcludeBounds` | Matches values strictly between two bounds (exclusive on both sides) |
 | `BetweenExcludeLeft` | Matches values between two bounds, excluding the lower bound |
 | `BetweenExcludeRight` | Matches values between two bounds, excluding the upper bound |
@@ -246,8 +246,8 @@ This behavior applies when returning `DOCUMENTS`; aggregate result modes do not 
 
 When a `startAt` / `startAfter` cursor is combined with a range operator (`>`, `>=`, `<`, `<=`), the cursor narrows the effective range in the direction of the `orderBy` sort:
 
-- Ascending order — the cursor is the lower bound and the range clause's value is the upper bound. `startAfter` excludes the cursor row itself.
-- Descending order — the roles invert: the range clause's value is the lower bound and the cursor is the upper bound.
+- Ascending order—the cursor is the lower bound and the range clause's value is the upper bound. `startAfter` excludes the cursor row itself.
+- Descending order—the roles invert: the range clause's value is the lower bound and the cursor is the upper bound.
 
 :::{versionchanged} 4.1.0
 Ascending queries that combined a cursor with a `<` or `<=` clause previously [built their range backwards](https://github.com/dashpay/platform/blob/v4.1.0/packages/rs-drive/src/query/conditions.rs#L944-L990), returning incorrect or empty results. Paginating a bounded range now returns the expected results, so a query written against the earlier behavior may return different results after upgrading.
@@ -273,7 +273,7 @@ The [`getDocuments`](../reference/dapi-endpoints-platform-endpoints.md#getdocume
 
 `groupBy` is optional. With an empty `groupBy`, the response carries a single aggregate value; with a `groupBy` of one or two fields, the response carries one entry per group. Each `groupBy` field must be constrained by the query's where clause: a single field must carry an `in` or range clause (`startsWith` counts as a range here), and two fields must be an (`in` field, range field) pair. Any other `groupBy` shape is currently rejected with `Unsupported`.
 
-Aggregate queries impose extra schema requirements. For unfiltered doctype-wide aggregates, the document type must set the doctype-level flags — `COUNT` needs `documentsCountable`, `SUM` needs `documentsSummable`, `AVG` needs `documentsAverageable` (or both base flags). An aggregate with a `where` clause or `groupBy` instead requires an index covering the queried fields that carries the corresponding index-level flags (`countable`, `summable`, `averageable`). Range-grouped aggregates additionally need the `range*` variants, and [ranked](#ranked-aggregate-queries) and [having-range](#having-range-queries) queries need the matching ranked axis (`rankedCountable`, `rankedSummable`, or `rankedAverageable`), each of which costs its own secondary tree and is opted into separately. See the [aggregate query flags](../protocol-ref/data-contract-document.md#aggregate-query-flags) for the schema annotations and the [`getDocuments` reference](../reference/dapi-endpoints-platform-endpoints.md#getdocuments) for the full `select` × `groupBy` shape table.
+Aggregate queries impose extra schema requirements. For unfiltered doctype-wide aggregates, the document type must set the doctype-level flags—`COUNT` needs `documentsCountable`, `SUM` needs `documentsSummable`, `AVG` needs `documentsAverageable` (or both base flags). An aggregate with a `where` clause or `groupBy` instead requires an index covering the queried fields that carries the corresponding index-level flags (`countable`, `summable`, `averageable`). Range-grouped aggregates additionally need the `range*` variants, and [ranked](#ranked-aggregate-queries) and [having-range](#having-range-queries) queries need the matching ranked axis (`rankedCountable`, `rankedSummable`, or `rankedAverageable`), each of which costs its own secondary tree and is opted into separately. See the [aggregate query flags](../protocol-ref/data-contract-document.md#aggregate-query-flags) for the schema annotations and the [`getDocuments` reference](../reference/dapi-endpoints-platform-endpoints.md#getdocuments) for the full `select` × `groupBy` shape table.
 
 On the raw gRPC layer, `SUM` / `AVG` integer values are delivered to JavaScript clients as strings so they don't lose precision on values larger than `Number.MAX_SAFE_INTEGER`.
 
@@ -494,7 +494,7 @@ for (const [id, doc] of results) {
 :::
 
 :::{tab-item} Evo SDK aggregate example
-The Evo SDK does not expose `select` directly. Each aggregate mode has its own method — `documents.count()`, `documents.sum(query, property)`, and `documents.average(query, property)`. `groupBy` is passed as part of the query.
+The Evo SDK does not expose `select` directly. Each aggregate mode has its own method—`documents.count()`, `documents.sum(query, property)`, and `documents.average(query, property)`. `groupBy` is passed as part of the query.
 
 ```javascript
 import { EvoSDK } from '@dashevo/evo-sdk';

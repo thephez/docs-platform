@@ -13,7 +13,7 @@
 Try Dashnote live
 ```
 
-Where [DashMint Lab](dashmint-lab.md) covers the NFT-shaped operations (mint, transfer, price, purchase, burn), Dashnote covers the everyday document lifecycle: create, query, update, delete — plus the **fetch-then-bump-revision** pattern that every Platform document update has to follow.
+Where [DashMint Lab](dashmint-lab.md) covers the NFT-shaped operations (mint, transfer, price, purchase, burn), Dashnote covers the everyday document lifecycle: create, query, update, delete—plus the **fetch-then-bump-revision** pattern that every Platform document update has to follow.
 
 ![Dashnote](./img/dashnote.png)
 
@@ -39,7 +39,7 @@ If you just want the mental model: read the architecture table, then `createNote
 ## Prerequisites
 
 - [General prerequisites](../introduction.md#prerequisites) (Node.js / Evo SDK installed)
-- A configured client: [Setup SDK Client](../setup-sdk-client.md) — Dashnote re-uses `setupDashClient-core.mjs`
+- A configured client: [Setup SDK Client](../setup-sdk-client.md)—Dashnote re-uses `setupDashClient-core.mjs`
 - A registered identity: [Register an identity](../identities-and-names/register-an-identity.md)
 - Familiarity with data contracts: [Register a data contract](../contracts-and-documents/register-a-data-contract.md)
 - Node >= 22 and a funded testnet identity (BIP-39 mnemonic + identity index) for write operations
@@ -75,9 +75,9 @@ Every Evo SDK call lives in its own file under `src/dash/`:
 
 These supporting files glue the operations together:
 
-- `src/dash/types.ts` — shared SDK types (`DashSdk`, `DashKeyManager`, query result shapes) wired through every dash helper.
-- `src/lib/logger.ts` — `Logger` function type plus `errorMessage(err)`. Plumbed through every dash call so progress streams to the activity log; `level: "success" | "error"` raises sonner toasts.
-- `src/lib/notesCache.ts` — `localStorage`-backed note list keyed by `identityId + contractId + network`. Powers optimistic paint on reload before background revalidation completes.
+- `src/dash/types.ts`—shared SDK types (`DashSdk`, `DashKeyManager`, query result shapes) wired through every dash helper.
+- `src/lib/logger.ts`—`Logger` function type plus `errorMessage(err)`. Plumbed through every dash call so progress streams to the activity log; `level: "success" | "error"` raises sonner toasts.
+- `src/lib/notesCache.ts`—`localStorage`-backed note list keyed by `identityId + contractId + network`. Powers optimistic paint on reload before background revalidation completes.
 
 `client.ts` and `keyManager.ts` are just re-exports:
 
@@ -96,7 +96,7 @@ Every update on an existing Platform document follows the same steps:
 2. Set `revision = BigInt(existing.revision ?? 0) + 1n`. Platform rejects state transitions that don't strictly increase the revision.
 3. Call `sdk.documents.replace` with the new document body and the bumped revision.
 
-This is why every Platform UI that lets users edit content needs to fetch before writing — there is no blind update. Dashnote's `updateNote.ts` is the canonical example, walked through in [Update a note](#update-a-note) below.
+This is why every Platform UI that lets users edit content needs to fetch before writing—there is no blind update. Dashnote's `updateNote.ts` is the canonical example, walked through in [Update a note](#update-a-note) below.
 
 ## Read path: queries first
 
@@ -410,7 +410,7 @@ export async function updateNote({
 
 ### Delete a note
 
-`deleteNote.ts` is the inverse of create — no fetch needed. `sdk.documents.delete` only needs enough identifying fields (`id`, `ownerId`, `dataContractId`, `documentTypeName`), not a full document, so we can skip the round-trip.
+`deleteNote.ts` is the inverse of create—no fetch needed. `sdk.documents.delete` only needs enough identifying fields (`id`, `ownerId`, `dataContractId`, `documentTypeName`), not a full document, so we can skip the round-trip.
 
 ```{code-block} typescript
 :caption: deleteNote.ts
@@ -459,8 +459,8 @@ export async function deleteNote({
 
 The note contract is intentionally minimal: one document type, two user-editable fields, two indices to support the recent-notes list. Key choices worth calling out:
 
-- `documentsMutable: true` and `canBeDeleted: true` — notes are editable and deletable.
-- `maxLength: 120` for `title` caps the title; `message` carries no `maxLength` and is instead bounded by Platform's per-field byte limit. The editor's progress bar tracks the `message` byte count against that limit — emoji and non-ASCII sequences consume more of the budget than ASCII.
+- `documentsMutable: true` and `canBeDeleted: true`—notes are editable and deletable.
+- `maxLength: 120` for `title` caps the title; `message` carries no `maxLength` and is instead bounded by Platform's per-field byte limit. The editor's progress bar tracks the `message` byte count against that limit—emoji and non-ASCII sequences consume more of the budget than ASCII.
 - `byOwnerUpdated` (`$ownerId`, `$updatedAt`) is the index the recent-notes list paginates on; `byOwnerCreated` is its created-time sibling.
 
 `registerContract` builds the `DataContract`, calls `setConfig()` to lock in those choices, then publishes via `sdk.contracts.publish`. `ensureContract` is the lazy wrapper used by the login flow: re-use a saved contract ID if one is present, otherwise register a fresh one.

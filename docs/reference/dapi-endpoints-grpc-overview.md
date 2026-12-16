@@ -47,4 +47,4 @@ Streaming endpoints apply per-stream delivery bounds, so a stream that has alrea
 - The initial mempool snapshot exceeds the per-stream transaction count or byte budget. See [`subscribeToTransactionsWithProofs`](dapi-endpoints-core-grpc-endpoints.md#subscribetotransactionswithproofs) for endpoint-specific recovery guidance.
 - The handover from replaying historical data to live delivery does not complete within 180 seconds.
 
-Treat this status as a resumable backpressure signal rather than a fatal error. For confirmed block data, reconnect and resume from the last block your client finished processing. A `RESOURCE_EXHAUSTED` returned when *opening* a stream means the node's concurrent-stream limit for that endpoint is reached — back off and retry, or connect to a different node.
+Treat this status as a resumable backpressure signal rather than a fatal error. For confirmed block data, reconnect and resume from the last block your client finished processing. A `RESOURCE_EXHAUSTED` returned when *opening* a stream means the node's concurrent-stream limit for that endpoint is reached—back off and retry, or connect to a different node.

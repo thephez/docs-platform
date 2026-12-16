@@ -39,9 +39,9 @@ If you just want the mental model: read the architecture table, then `contract.t
 ## Prerequisites
 
 - [General prerequisites](../introduction.md#prerequisites) (Node.js / Evo SDK installed)
-- A configured client: [Setup SDK Client](../setup-sdk-client.md) — DashMint re-uses `setupDashClient-core.mjs`
+- A configured client: [Setup SDK Client](../setup-sdk-client.md)—DashMint re-uses `setupDashClient-core.mjs`
 - A registered identity: [Register an identity](../identities-and-names/register-an-identity.md)
-- Familiarity with data contracts: [Register a data contract](../contracts-and-documents/register-a-data-contract.md) — particularly the NFT tab
+- Familiarity with data contracts: [Register a data contract](../contracts-and-documents/register-a-data-contract.md)—particularly the NFT tab
 - Node >= 22 and a funded testnet identity (BIP-39 mnemonic + identity index)
 - DashMint tokens on the active contract if you want to mint on an existing contract. Registering a fresh contract starts it with 100 DashMint tokens owned by the registering identity.
 - (Optional) A second funded identity to test cross-profile transfer and purchase
@@ -79,9 +79,9 @@ Every Evo SDK call lives in its own file under `src/dash/`:
 
 A few supporting files glue the operations together:
 
-- `src/dash/withAuthedCard.ts` — shared mutation prelude used by transfer, `setPrice`, purchase, and burn. Fetches the document, bumps its revision, and resolves the auth signer.
-- `src/dash/dashMintToken.ts` — fixed-supply DashMint token constants, `tokenPaymentInfo`, token balance lookup, and minted-count calculation.
-- `src/dash/logger.ts` — shared `Logger` type so every operation can stream progress to the UI activity log.
+- `src/dash/withAuthedCard.ts`—shared mutation prelude used by transfer, `setPrice`, purchase, and burn. Fetches the document, bumps its revision, and resolves the auth signer.
+- `src/dash/dashMintToken.ts`—fixed-supply DashMint token constants, `tokenPaymentInfo`, token balance lookup, and minted-count calculation.
+- `src/dash/logger.ts`—shared `Logger` type so every operation can stream progress to the UI activity log.
 
 `client.ts` and `keyManager.ts` are just re-exports:
 
@@ -166,7 +166,7 @@ The Mint tab uses `fetchDashMintTokenBalance()` to disable minting when the sign
 
 ## Shared mutation pattern
 
-Every mutation on an existing card — transfer, set price, purchase, burn — runs the same steps:
+Every mutation on an existing card—transfer, set price, purchase, burn—runs the same steps:
 
 1. Get an auth signer for the current identity.
 2. Fetch the current on-chain `Document` (needed to know its revision).
@@ -269,7 +269,7 @@ export async function withAuthedCard<T>(
 ```
 
 :::{note}
-Card mutations sign with the **CRITICAL authentication key** (key 2), which `keyManager.getAuth()` returns. Despite the name, the `TRANSFER` purpose key does **not** authorize document transfers — Platform reserves that key for credit transfers and withdrawals.
+Card mutations sign with the **CRITICAL authentication key** (key 2), which `keyManager.getAuth()` returns. Despite the name, the `TRANSFER` purpose key does **not** authorize document transfers—Platform reserves that key for credit transfers and withdrawals.
 :::
 
 ## Read path: queries first
@@ -642,7 +642,7 @@ export async function setPrice({
 
 ### Purchase a card
 
-The buying identity pays `price` credits and becomes the new owner in a single state transition. Platform enforces the price server-side — passing a stale price fails the transition.
+The buying identity pays `price` credits and becomes the new owner in a single state transition. Platform enforces the price server-side—passing a stale price fails the transition.
 
 ```{code-block} typescript
 :caption: purchaseCard.ts
@@ -707,7 +707,7 @@ export async function purchaseCard({
 
 ### Burn a card
 
-Burn permanently deletes the document from Platform. Unlike the other mutations, delete only needs identifying fields — no full fetched document, no revision bump. That's why `withAuthedCard` is called with `preFetch: false`.
+Burn permanently deletes the document from Platform. Unlike the other mutations, delete only needs identifying fields—no full fetched document, no revision bump. That's why `withAuthedCard` is called with `preFetch: false`.
 
 ```{code-block} typescript
 :caption: burnCard.ts

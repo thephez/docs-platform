@@ -15,7 +15,7 @@ All Dash Platform endpoints are versioned so future updates can be done without 
 ### Request size limit
 
 :::{versionadded} 4.1.0
-Platform gRPC requests are capped at 128 KiB encoded, reduced from 64 MiB. A larger request is rejected by the transport before it reaches the endpoint. The limit sits above every per-endpoint budget — the largest are [`getPathElements`](#getpathelements) at 64 KiB of path and key components and [`broadcastStateTransition`](#broadcaststatetransition) at 20 KiB — so requests within those bounds are unaffected.
+Platform gRPC requests are capped at 128 KiB encoded, reduced from 64 MiB. A larger request is rejected by the transport before it reaches the endpoint. The limit sits above every per-endpoint budget—the largest are [`getPathElements`](#getpathelements) at 64 KiB of path and key components and [`broadcastStateTransition`](#broadcaststatetransition) at 20 KiB—so requests within those bounds are unaffected.
 :::
 
 A request over the size limit is rejected with `OUT_OF_RANGE`.
@@ -1584,7 +1584,7 @@ grpcurl -proto protos/platform/v0/platform.proto \
 ### getDocuments
 
 :::{versionchanged} 4.0.0
-Adds a typed v1 request surface (`WhereClause` / `OrderClause` / `Select`) and four aggregate modes — `DOCUMENTS`, `COUNT`, `SUM`, `AVG`. The legacy v0 CBOR surface is still supported.
+Adds a typed v1 request surface (`WhereClause` / `OrderClause` / `Select`) and four aggregate modes—`DOCUMENTS`, `COUNT`, `SUM`, `AVG`. The legacy v0 CBOR surface is still supported.
 :::
 
 :::{versionchanged} 5.0.0
@@ -1601,8 +1601,8 @@ From protocol version 15, Drive can keep a document type's sums at 128 bits. An 
 
 The request envelope is `oneof version { v0; v1; }`. Pick a version per call:
 
-- **v1** (default for new code, v4.0+) — typed request fields and aggregate `select` modes.
-- **v0** (legacy) — CBOR-encoded `where` / `order_by` byte strings. Fetch only.
+- **v1** (default for new code, v4.0+)—typed request fields and aggregate `select` modes.
+- **v0** (legacy)—CBOR-encoded `where` / `order_by` byte strings. Fetch only.
 
 #### Common request fields (apply to every variant below)
 
@@ -1627,7 +1627,7 @@ Returns matched documents.
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `limit` | Integer | No | Maximum number of documents to return. A value of `0` or an omitted value uses the configured default of 100; the [maximum is also 100](query-syntax.md#query-modifiers) by default, and a larger value is rejected with `InvalidLimit`. |
-| `start_at` *or* `start_after` | Bytes | No | Cursor — start at / after this document ID. |
+| `start_at` *or* `start_after` | Bytes | No | Cursor—start at / after this document ID. |
 
 For v1, `selects` may be omitted (defaults to `[Select{ function: DOCUMENTS }]`) or set explicitly.
 
@@ -1808,7 +1808,7 @@ Returns one aggregate count, or per-group counts when `group_by` is set. Require
 | `selects` | `[Select{ function: COUNT }]` | Yes | Projection. |
 | `group_by` | Repeated string | No | `[]`, `[in_field]`, `[range_field]`, or `[in_field, range_field]`. |
 
-`limit` is rejected for `group_by=[]` and `group_by=[in_field]` (the result is bounded by construction). `limit: 0` is rejected with `InvalidLimit` in every mode — omit the field to request the server default (SDK bindings that require a numeric argument use `-1`). `start_at` / `start_after` are not valid in this mode — paginate by narrowing the where clause. See [aggregate query limits](query-syntax.md#aggregate-query-limits) for the full per-mode contract.
+`limit` is rejected for `group_by=[]` and `group_by=[in_field]` (the result is bounded by construction). `limit: 0` is rejected with `InvalidLimit` in every mode—omit the field to request the server default (SDK bindings that require a numeric argument use `-1`). `start_at` / `start_after` are not valid in this mode—paginate by narrowing the where clause. See [aggregate query limits](query-syntax.md#aggregate-query-limits) for the full per-mode contract.
 
 ##### Response shape
 

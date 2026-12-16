@@ -10,7 +10,7 @@ In this tutorial, you retrieve some of the current data from a data contract. Da
 
 - [General prerequisites](../../tutorials/introduction.md#prerequisites) (Node.js / Evo SDK installed)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md)
-- (Optional) A Platform Contract ID: [Tutorial: Register a data contract](../../tutorials/contracts-and-documents/register-a-data-contract.md) — a default testnet tutorial contract is provided
+- (Optional) A Platform Contract ID: [Tutorial: Register a data contract](../../tutorials/contracts-and-documents/register-a-data-contract.md)—a default testnet tutorial contract is provided
 
 ## Code
 
@@ -125,5 +125,5 @@ Results are returned as a `Map` where each key is a document ID and each value i
 If you need more than the default number of documents, use the `startAt` or `startAfter` parameters for pagination.
 
 :::{seealso}
-See this in an example app: [Dashnote — Read path: queries first](../example-apps/dashnote.md#read-path-queries-first) and [DashMint Lab — Read path: queries first](../example-apps/dashmint-lab.md#read-path-queries-first).
+See this in an example app: [Dashnote—Read path: queries first](../example-apps/dashnote.md#read-path-queries-first) and [DashMint Lab—Read path: queries first](../example-apps/dashmint-lab.md#read-path-queries-first).
 :::

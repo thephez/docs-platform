@@ -12,7 +12,7 @@ In this tutorial, you update existing data on Dash Platform. Data is stored in t
 - A Platform address with a balance: [Tutorial: Create and Fund a Wallet](../../tutorials/create-and-fund-a-wallet.md)
 - A configured client: [Setup SDK Client](../setup-sdk-client.md)
 - A Platform identity: [Tutorial: Register an identity](../../tutorials/identities-and-names/register-an-identity.md)
-- (Optional) A Platform Contract ID: [Tutorial: Register a data contract](../../tutorials/contracts-and-documents/register-a-data-contract.md) — a default testnet tutorial contract is provided
+- (Optional) A Platform Contract ID: [Tutorial: Register a data contract](../../tutorials/contracts-and-documents/register-a-data-contract.md)—a default testnet tutorial contract is provided
 - An existing document (e.g., one created using the [Submit documents tutorial](../../tutorials/contracts-and-documents/submit-documents.md))
 
 ## Code
@@ -78,9 +78,9 @@ After we initialize the client, we get the auth key signer from the key manager.
 The `sdk.documents.replace()` method takes the document and signing credentials. Internally, it creates a [State Transition](../../explanations/platform-protocol-state-transition.md) containing the replacement document, signs the state transition, and submits it to DAPI.
 
 :::{note}
-The SDK requires constructing a complete replacement `Document` with all fields — including the document `id` and incremented `revision`. The example above queries the existing document first to determine the current revision.
+The SDK requires constructing a complete replacement `Document` with all fields—including the document `id` and incremented `revision`. The example above queries the existing document first to determine the current revision.
 :::
 
 :::{seealso}
-See this in an example app: [Dashnote — Update a note](../example-apps/dashnote.md#update-a-note) is the canonical fetch → bump revision → replace example.
+See this in an example app: [Dashnote—Update a note](../example-apps/dashnote.md#update-a-note) is the canonical fetch → bump revision → replace example.
 :::
